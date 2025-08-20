@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Squares from "@/components/Squares";
+import LeaderboardSection from "@/components/Leaderboard";
 
 const NAV_LINKS = [
   { href: "#hero", label: "Home" },
@@ -256,24 +257,27 @@ export default function Home() {
       <section id="leaderboard" className="py-20 min-h-[90vh] bg-section-1">
         <div className="mx-auto w-[min(1100px,95%)]">
           <h2 className="text-3xl sm:text-4xl font-bold text-[var(--cs-cyan)] mb-10 text-center">Leaderboard</h2>
-          <div className="grid md:grid-cols-2 gap-6 items-stretch">
-            {[
-              { title: "Competitive Programming Rankings", items: ["Aarav Patel", "Priya Sharma", "Rohan Mehta"] },
-              { title: "Open Source Contributions", items: ["Diya Nair", "Karthik Rao", "Isha Verma"] },
-            ].map((card) => (
-              <div key={card.title} className="rounded-2xl p-6 border border-black/10 dark:border-white/10 card-surface flex flex-col">
-                <h3 className="text-2xl font-bold text-[var(--cs-blue)] text-center">{card.title}</h3>
-                <ul className="mt-4 space-y-3 text-sm">
-                  {card.items.map((name, i) => (
-                    <li key={name} className="flex items-center justify-between rounded-lg px-4 py-2 border border-black/5 dark:border-white/10">
-                      <span className="font-semibold">{i + 1}. {name}</span>
-                      <span className="text-[var(--cs-cyan)] font-bold">{2100 - i * 20}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {(() => {
+            const categories = [
+              {
+                title: "Competitive Programming Rankings",
+                items: [
+                  { name: "Aarav Patel", score: 2100, rank: 1 },
+                  { name: "Priya Sharma", score: 2080, rank: 2 },
+                  { name: "Rohan Mehta", score: 2060, rank: 3 },
+                ],
+              },
+              {
+                title: "Open Source Contributions",
+                items: [
+                  { name: "Diya Nair", score: 2100, rank: 1 },
+                  { name: "Karthik Rao", score: 2080, rank: 2 },
+                  { name: "Isha Verma", score: 2060, rank: 3 },
+                ],
+              },
+            ];
+            return <LeaderboardSection categories={categories} />;
+          })()}
           <div className="mt-6 text-center">
             <Link href="/leaderboard" className="btn btn-primary">View full leaderboards</Link>
           </div>

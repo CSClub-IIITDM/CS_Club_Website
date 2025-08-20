@@ -168,7 +168,7 @@ export default function LeaderboardPage() {
                         </div>
                         <span className="font-semibold text-foreground/90">{item.name}</span>
                       </div>
-                      <span className="text-[var(--cs-cyan)] font-bold text-lg">
+                      <span className="text-white font-bold text-lg">
                         {item.score}
                       </span>
                     </div>
