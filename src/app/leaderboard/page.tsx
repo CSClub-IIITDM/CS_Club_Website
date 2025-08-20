@@ -157,7 +157,7 @@ export default function LeaderboardPage() {
                       <div className="flex items-center gap-3">
                         <div className={`flex items-center justify-center w-8 h-8 rounded-full font-bold text-sm ${
                           index === 0
-                            ? "bg-[var(--cs-yellow)] text-[var(--cs-blue)]"
+                            ? "bg-[var(--cs-yellow)] text-black"
                             : index === 1
                             ? "bg-[#C0C0C0] text-gray-800"
                             : index === 2

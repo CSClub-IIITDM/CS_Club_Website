@@ -198,7 +198,7 @@ export default function ContactPage() {
               <div className="text-center">
                 <button
                   type="submit"
-                  className="px-8 py-3 bg-[var(--cs-yellow)] text-[var(--cs-blue)] font-bold rounded-xl hover:bg-[var(--cs-yellow)]/90 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+                  className="px-8 py-3 bg-[var(--cs-yellow)] text-black font-bold rounded-xl hover:bg-[var(--cs-yellow)]/90 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
                 >
                   Send Message
                 </button>

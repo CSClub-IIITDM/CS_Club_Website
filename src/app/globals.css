@@ -86,7 +86,7 @@ body {
 /* Yellow filled button */
 .btn-yellow {
   background-color: var(--cs-yellow);
-  color: var(--cs-blue);
+  color: #000000;
   @apply shadow-md;
 }
 .btn-yellow:hover { @apply shadow-lg -translate-y-px; filter: brightness(0.97); }

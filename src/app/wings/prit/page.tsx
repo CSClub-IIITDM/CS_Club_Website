@@ -205,7 +205,7 @@ export default function PRITPage() {
                     height={300} 
                     className="w-full h-56 object-cover" 
                   />
-                  <div className="absolute top-3 right-3 bg-[var(--cs-yellow)] text-[var(--cs-blue)] text-sm px-3 py-1 rounded-full font-semibold">
+                  <div className="absolute top-3 right-3 bg-[var(--cs-yellow)] text-black text-sm px-3 py-1 rounded-full font-semibold">
                     Hackathon
                   </div>
                 </div>

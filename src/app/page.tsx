@@ -153,7 +153,7 @@ export default function Home() {
                 const base =
                   "rounded-xl p-7 sm:p-8 min-h-[220px] h-full transition-all hover:-translate-y-0.5 hover:shadow-xl hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] text-center cursor-pointer border border-white/10";
                 const color = isYellow
-                  ? "bg-[var(--cs-yellow)] text-[var(--cs-blue)]"
+                  ? "bg-[var(--cs-yellow)] text-black"
                   : "bg-[var(--cs-blue)] text-white";
                 let positionLg = "lg:col-span-2";
                 if (idx === 3) positionLg += " lg:col-start-2 lg:row-start-2";
