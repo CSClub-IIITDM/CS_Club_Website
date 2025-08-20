@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import Squares from "@/components/Squares";
 
 const NAV_LINKS = [
@@ -15,16 +14,6 @@ const NAV_LINKS = [
 ];
 
 export default function LeaderboardPage() {
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => {
-    const html = document.documentElement;
-    html.classList.add("dark");
-    localStorage.setItem("theme", "dark");
-    setDark(true);
-  }, []);
-
-  const toggleTheme = () => {};
 
   const leaderboardData = [
     {
@@ -112,39 +101,6 @@ export default function LeaderboardPage() {
               className="rounded-full object-contain"
             />
           </nav>
-          <button
-            aria-label="Theme locked to dark"
-            className="pointer-events-none opacity-60 absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-black/40 backdrop-blur w-11 h-11 md:w-12 md:h-12 flex items-center justify-center"
-          >
-            {dark ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                className="w-6 h-6 md:w-7 md:h-7"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-              </svg>
-            ) : (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                className="w-6 h-6 md:w-7 md:h-7"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2m0 16v2M20 12h-2M6 12H4M17.657 17.657l-1.414-1.414M7.757 7.757L6.343 6.343m12.728 0l-1.414 1.414M7.757 16.243l-1.414 1.414" />
-              </svg>
-            )}
-          </button>
         </div>
       </header>
 
@@ -156,8 +112,8 @@ export default function LeaderboardPage() {
             speed={0.5}
             squareSize={40}
             direction="diagonal"
-            borderColor={dark ? "#ffffff22" : "#0f172a33"}
-            hoverFillColor={dark ? "#ffffff18" : "#11182714"}
+            borderColor="#ffffff22"
+            hoverFillColor="#ffffff18"
           />
         </div>
 

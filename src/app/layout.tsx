@@ -25,12 +25,6 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth dark">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{localStorage.setItem('theme','dark');document.documentElement.classList.add('dark');}catch(e){}",
-          }}
-        />
         {children}
       </body>
     </html>
