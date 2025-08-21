@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Squares from "@/components/Squares";
+import { useEffect, useState } from "react";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -14,6 +15,31 @@ const NAV_LINKS = [
 ];
 
 export default function AchievementsPage() {
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const [overlayShown, setOverlayShown] = useState(false);
+
+  // Lock scroll and close on Escape when a card is expanded
+  useEffect(() => {
+    if (expandedIndex === null) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    setOverlayShown(true);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeOverlay();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      setOverlayShown(false);
+    };
+  }, [expandedIndex]);
+
+  const closeOverlay = () => {
+    // play closing animation then unmount
+    setOverlayShown(false);
+    setTimeout(() => setExpandedIndex(null), 280);
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -123,8 +149,17 @@ export default function AchievementsPage() {
                 { title: "Mock ICPC Contest", date: "28-Oct-2024", participants: "150+", desc: "Simulated ICPC-style contest organized to train students under real-time constraints." },
                 { title: "Session for First Years on Competitive Programming", date: "3-Feb-2025", participants: "100+", desc: "An orientation session introducing first-year students to the world of CP." },
                 { title: "First Year Exclusive CP Contest", date: "4-Feb-2025", participants: "120+", desc: "A contest tailored for first-years to apply what they learned and experience competitive programming firsthand." },
-              ].map((e) => (
-                <div key={e.title} className="rounded-2xl p-0 border border-black/10 dark:border-white/10 card-surface backdrop-blur overflow-hidden transition-transform duration-200 hover:scale-[1.01] hover:shadow-xl">
+              ].map((e, idx) => (
+                <div
+                  key={e.title}
+                  className="rounded-2xl p-0 border border-black/10 dark:border-white/10 card-surface backdrop-blur overflow-hidden transition-transform duration-200 hover:scale-[1.01] hover:shadow-xl cursor-pointer"
+                  onClick={() => setExpandedIndex(idx)}
+                  onKeyDown={(ev) => {
+                    if (ev.key === "Enter" || ev.key === " ") setExpandedIndex(idx);
+                  }}
+                  role="button"
+                  tabIndex={0}
+                >
                   <div className="h-40 bg-section-2 flex items-center justify-center text-foreground/50">image placeholder</div>
                   <div className="p-6">
                     <h3 className="text-xl font-bold text-[var(--cs-cyan)]">{e.title}</h3>
@@ -134,6 +169,64 @@ export default function AchievementsPage() {
                 </div>
               ))}
             </div>
+
+            {/* Centered overlay for expanded card with blurred background */}
+            {expandedIndex !== null && (() => {
+              const e = [
+                { title: "CP Contest for Second Years", date: "22-Aug-2024", participants: "50+", desc: "A beginner-friendly programming contest focused on improving problem-solving skills among second-year students." },
+                { title: "Intro to AI Session", date: "18-Oct-2024", participants: "40+", desc: "An introductory session on the fundamentals and applications of artificial intelligence." },
+                { title: "Mock ICPC Contest", date: "28-Oct-2024", participants: "150+", desc: "Simulated ICPC-style contest organized to train students under real-time constraints." },
+                { title: "Session for First Years on Competitive Programming", date: "3-Feb-2025", participants: "100+", desc: "An orientation session introducing first-year students to the world of CP." },
+                { title: "First Year Exclusive CP Contest", date: "4-Feb-2025", participants: "120+", desc: "A contest tailored for first-years to apply what they learned and experience competitive programming firsthand." },
+              ][expandedIndex];
+              return (
+                <div
+                  className={`fixed inset-0 z-[60] bg-black/50 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-300 ease-out ${overlayShown ? "opacity-100" : "opacity-0"}`}
+                  onClick={closeOverlay}
+                  aria-modal="true"
+                  role="dialog"
+                >
+                  <div
+                    className={`relative max-w-4xl w-full rounded-2xl border border-white/10 bg-[rgba(17,24,39,0.95)] shadow-2xl overflow-hidden cursor-pointer transform transition-all duration-300 ease-out ${overlayShown ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}
+                  onClick={closeOverlay}
+                  >
+                    <button
+                      aria-label="Close"
+                      onClick={closeOverlay}
+                      className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white"
+                    >
+                      ×
+                    </button>
+                    <div className="h-64 sm:h-80 bg-section-2 flex items-center justify-center text-foreground/50">larger image</div>
+                    <div className="p-6 sm:p-8 transition-opacity duration-300 ease-out ${overlayShown ? 'opacity-100' : 'opacity-0'}">
+                      <h3 className="text-2xl font-bold text-[var(--cs-cyan)]">{e.title}</h3>
+                      <p className="text-sm text-foreground/70 mt-1">{e.date} • Participants: {e.participants}</p>
+                      <p className="text-foreground/80 mt-3 leading-6">{e.desc}</p>
+
+                      <div className="mt-6">
+                        <h4 className="text-lg font-semibold text-white mb-2">Overview</h4>
+                        <p className="text-foreground/80">
+                          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
+                          interdum, leo id cursus luctus, neque quam tincidunt tortor, sed
+                          fermentum justo augue in mauris.
+                        </p>
+                        <h4 className="text-lg font-semibold text-white mt-6 mb-2">Highlights</h4>
+                        <p className="text-foreground/80">
+                          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
+                          volutpat, arcu in faucibus facilisis, elit purus rutrum nunc, non
+                          dapibus justo risus sed massa.
+                        </p>
+                        <h4 className="text-lg font-semibold text-white mt-6 mb-2">What Participants Learned</h4>
+                        <p className="text-foreground/80">
+                          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+                          eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
           </section>
 
           {/* Member Achievements */}
