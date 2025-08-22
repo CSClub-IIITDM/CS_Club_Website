@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import Squares from "@/components/Squares";
+import { PAST_EVENTS, UPCOMING_EVENTS } from "@/data/events";
 
 type EventCardProps = {
   title: string;
@@ -38,6 +40,70 @@ const EventCard = ({ title, description, image, stats, isHighlight = false }: Ev
     </div>
   </div>
 );
+
+const EventCarouselCard = ({
+  title,
+  previews,
+  ringClass,
+  cta,
+}: {
+  title: string;
+  previews: typeof PAST_EVENTS | typeof UPCOMING_EVENTS;
+  ringClass: string;
+  cta: string;
+}) => {
+  const [index, setIndex] = useState(0);
+  const onPrev = () => setIndex((p) => (p - 1 + previews.length) % previews.length);
+  const onNext = () => setIndex((p) => (p + 1) % previews.length);
+  const current = previews[index];
+  
+  return (
+    <div className={`relative rounded-2xl p-0 border border-black/10 dark:border-white/10 card-surface backdrop-blur transition-all hover:shadow-xl hover:ring-4 ${ringClass}`}>
+      <div className="p-6">
+        <h3 className="text-2xl font-bold text-[var(--cs-cyan)] text-center">{title}</h3>
+        <p className="mt-2 text-foreground/80 text-center">Swipe through a quick preview.</p>
+      </div>
+      <div className="relative">
+        <Image 
+          src={current.img} 
+          alt={current.title} 
+          width={1280} 
+          height={720} 
+          className="w-full h-56 object-cover" 
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
+        <div className="absolute inset-0 flex items-center justify-between px-2">
+          <button 
+            aria-label="Previous" 
+            onClick={onPrev} 
+            className="rounded-full bg-black/40 text-white p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30"
+          >
+            ◀
+          </button>
+          <button 
+            aria-label="Next" 
+            onClick={onNext} 
+            className="rounded-full bg-black/40 text-white p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30"
+          >
+            ▶
+          </button>
+        </div>
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/50 text-white text-xs px-2 py-1 rounded">
+          {current.title} • {current.date}
+        </div>
+      </div>
+      <div className="p-6">
+        <p className="text-sm text-foreground/80 mb-4">{current.description}</p>
+        <Link 
+          href={current.href || '#'} 
+          className="btn btn-primary w-full justify-center"
+        >
+          {cta}
+        </Link>
+      </div>
+    </div>
+  );
+};
 
 export default function EventsPage() {
   const events = {
@@ -119,6 +185,24 @@ export default function EventsPage() {
             <h1 className="animated-gradient-text text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4">Our Events</h1>
             <p className="text-xl text-foreground/70 max-w-3xl mx-auto">Highlights from 2024 and beyond</p>
           </div>
+
+          {/* Past and Upcoming Events Carousel */}
+          <section className="mb-16">
+            <div className="grid md:grid-cols-2 gap-6">
+              <EventCarouselCard
+                title="Past Events"
+                previews={PAST_EVENTS}
+                ringClass="ring-brand-hover"
+                cta="View Event Details"
+              />
+              <EventCarouselCard
+                title="Upcoming Events"
+                previews={UPCOMING_EVENTS}
+                ringClass="ring-brand-hover"
+                cta="Register Now"
+              />
+            </div>
+          </section>
 
           {/* 2024-25 Highlights */}
           <section className="mb-16">
