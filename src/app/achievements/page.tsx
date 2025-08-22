@@ -85,7 +85,7 @@ export default function AchievementsPage() {
           {/* Title */}
           <div className="text-center mb-12">
             <h1 className="animated-gradient-text text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4">Club Achievements</h1>
-            <p className="text-xl text-foreground/70 max-w-3xl mx-auto">Highlights from 2024– and beyond</p>
+            <p className="text-xl text-foreground/70 max-w-3xl mx-auto">Highlights from 2024 and beyond</p>
           </div>
 
           {/* Stats - styled like reference image, content unchanged */}
