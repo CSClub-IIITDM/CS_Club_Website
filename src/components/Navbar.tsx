@@ -7,6 +7,7 @@ import Image from 'next/image';
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Team', href: '/team' },
+  { label: 'Events', href: '/events' },
   { label: 'Achievements', href: '/achievements' },
   { label: 'Leaderboard', href: '/leaderboard' },
   { label: 'Contact', href: '/contact' },
