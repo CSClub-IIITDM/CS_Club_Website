@@ -6,41 +6,6 @@ import Link from "next/link";
 import Squares from "@/components/Squares";
 import { PAST_EVENTS, UPCOMING_EVENTS } from "@/data/events";
 
-type EventCardProps = {
-  title: string;
-  description: string;
-  image: string;
-  stats?: string[];
-  isHighlight?: boolean;
-};
-
-const EventCard = ({ title, description, image, stats, isHighlight = false }: EventCardProps) => (
-  <div className={`rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 card-surface ${isHighlight ? 'ring-2 ring-yellow-400' : ''}`}>
-    <div className="relative h-48 w-full">
-      <Image 
-        src={image} 
-        alt={title} 
-        fill 
-        className="object-cover"
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-      />
-    </div>
-    <div className="p-6">
-      <h3 className="text-xl font-bold mb-2 text-[var(--cs-cyan)]">{title}</h3>
-      <p className="text-foreground/80 mb-4">{description}</p>
-      {stats && (
-        <div className="mt-4 space-y-2">
-          {stats.map((stat, i) => (
-            <div key={i} className="bg-black/5 dark:bg-white/5 p-2 rounded text-sm">
-              {stat}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  </div>
-);
-
 const EventCarouselCard = ({
   title,
   previews,
@@ -206,40 +171,59 @@ export default function EventsPage() {
 
           {/* 2024-25 Highlights */}
           <section className="mb-16">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--cs-cyan)]">2024-25 Highlights</h2>
-              <p className="text-foreground/70 mt-2">Our flagship events and activities</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-6 text-center">2024-25 Highlights</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {events.highlights.map((event, index) => (
-                <EventCard 
+                <div
                   key={index}
-                  title={event.title}
-                  description={event.description}
-                  image={event.image}
-                  stats={event.stats}
-                  isHighlight={true}
-                />
+                  className="rounded-2xl p-0 border border-black/10 dark:border-white/10 card-surface backdrop-blur overflow-hidden transition-transform duration-200 hover:scale-[1.01] hover:shadow-xl cursor-pointer"
+                >
+                  <div className="h-40 bg-section-2 flex items-center justify-center overflow-hidden">
+                    <Image 
+                      src={event.image} 
+                      alt={event.title} 
+                      width={600}
+                      height={300}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="text-xl font-bold text-[var(--cs-cyan)]">{event.title}</h3>
+                    {event.stats && (
+                      <p className="text-sm text-foreground/70 mt-1">
+                        {event.stats.join(' • ')}
+                      </p>
+                    )}
+                    <p className="text-foreground/80 mt-3 leading-6">{event.description}</p>
+                  </div>
+                </div>
               ))}
             </div>
           </section>
 
           {/* Vashisth Events */}
-          <section>
-            <div className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--cs-cyan)]">Vashisth TechFest 2024</h2>
-              <p className="text-foreground/70 mt-2">Annual technical festival events</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="mb-16">
+            <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-6 text-center">Vashisth TechFest 2024</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {events.vashisth.map((event, index) => (
-                <EventCard 
+                <div
                   key={index}
-                  title={event.title}
-                  description={event.description}
-                  image={event.image}
-                />
+                  className="rounded-2xl p-0 border border-black/10 dark:border-white/10 card-surface backdrop-blur overflow-hidden transition-transform duration-200 hover:scale-[1.01] hover:shadow-xl cursor-pointer"
+                >
+                  <div className="h-40 bg-section-2 flex items-center justify-center overflow-hidden">
+                    <Image 
+                      src={event.image} 
+                      alt={event.title} 
+                      width={600}
+                      height={300}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="text-xl font-bold text-[var(--cs-cyan)]">{event.title}</h3>
+                    <p className="text-foreground/80 mt-3 leading-6">{event.description}</p>
+                  </div>
+                </div>
               ))}
             </div>
           </section>
