@@ -284,40 +284,47 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Achievements (bento summary) */}
+      {/* Achievements (By the Numbers) */}
       <section id="achievements" className="py-16 min-h-[70vh] bg-section-2">
-        <div className="mx-auto w-[min(1100px,95%)]">
-          <h2 className="text-3xl font-bold text-[var(--cs-cyan)] text-center mb-10">Achievements</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            {/* Left column with two stacked cards */}
-            <div className="md:col-span-2 grid grid-rows-2 gap-6">
-              {/* Competitions */}
-              <div className="relative rounded-2xl p-6 border border-black/10 dark:border-white/10 card-surface backdrop-blur transition-transform duration-200 hover:scale-[1.02] hover:shadow-xl">
-                <div className="absolute -top-2 -right-2 opacity-30">
-                  <Image src="/file.svg" alt="decor" width={56} height={56} className="brightness-125" />
-                </div>
-                <h3 className="text-5xl font-extrabold text-[var(--cs-yellow)]">20+</h3>
-                <p className="mt-2 text-foreground/80">Competitions Conducted</p>
-              </div>
-              {/* Sessions */}
-              <div className="relative rounded-2xl p-6 border border-black/10 dark:border-white/10 card-surface backdrop-blur transition-transform duration-200 hover:scale-[1.02] hover:shadow-xl">
-                <div className="absolute -top-2 -right-2 opacity-30">
-                  <Image src="/window.svg" alt="decor" width={56} height={56} className="brightness-125" />
-                </div>
-                <h3 className="text-5xl font-extrabold text-[var(--cs-yellow)]">30+</h3>
-                <p className="mt-2 text-foreground/80">Sessions Conducted</p>
-              </div>
-            </div>
-            {/* Right column tall card for participants */}
-            <div className="relative md:row-span-2 rounded-2xl p-8 border border-black/10 dark:border-white/10 card-surface backdrop-blur flex flex-col justify-center transition-transform duration-200 hover:scale-[1.02] hover:shadow-xl">
-              <div className="absolute -top-3 -right-3 opacity-30">
-                <Image src="/globe.svg" alt="decor" width={80} height={80} className="brightness-125" />
-              </div>
-              <h3 className="text-6xl md:text-7xl font-extrabold text-[var(--cs-yellow)] leading-none">1000+</h3>
-              <p className="mt-4 text-lg text-foreground/80">Participants Interacted</p>
-            </div>
+        <div className="mx-auto w-[min(1100px,95%)] relative z-10">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-[var(--cs-cyan)] text-center mb-2">Achievements</h2>
+            <p className="text-foreground/70">A snapshot of what we've achieved together.</p>
           </div>
-          <div className="text-center mt-8">
+
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
+            {(
+              [
+                { title: "Competitions Conducted", value: "20+", bg: "#00BFFF", text: "#FFFFFF" },
+                { title: "Sessions Conducted", value: "30+", bg: "#FFD700", text: "#000000" },
+                { title: "Participants Engaged", value: "1000+", bg: "#00BFFF", text: "#FFFFFF" },
+              ] as { title: string; value: string; bg: string; text: string }[]
+            ).map((card) => {
+              const isLightText = card.text.toLowerCase() === "#ffffff";
+              const numberShadow = isLightText
+                ? "0 0 16px rgba(255,255,255,0.35)"
+                : "0 0 16px rgba(0,0,0,0.25)";
+              return (
+                <div
+                  key={card.title}
+                  className="w-full sm:w-[340px] md:w-[360px] lg:w-[360px] h-[120px] rounded-2xl shadow-md p-6 flex flex-col items-center justify-center text-center transform transition-transform duration-200 hover:scale-105 hover:shadow-xl"
+                  style={{ backgroundColor: card.bg, color: card.text }}
+                >
+                  <div
+                    className="font-extrabold text-3xl sm:text-4xl md:text-5xl leading-none"
+                    style={{ color: card.text, textShadow: numberShadow }}
+                  >
+                    {card.value}
+                  </div>
+                  <div className="mt-3 text-xs sm:text-sm md:text-base font-semibold opacity-90 uppercase tracking-wide" style={{ color: card.text }}>
+                    {card.title}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          
+          <div className="text-center mt-12">
             <Link href="/achievements" className="btn btn-primary">View full achievements</Link>
           </div>
         </div>
