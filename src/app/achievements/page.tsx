@@ -17,6 +17,7 @@ const NAV_LINKS = [
 export default function AchievementsPage() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const [overlayShown, setOverlayShown] = useState(false);
+  const [expandedMemberIndex, setExpandedMemberIndex] = useState<number | null>(null);
 
   // Lock scroll and close on Escape when a card is expanded
   useEffect(() => {
@@ -198,7 +199,7 @@ export default function AchievementsPage() {
                       ×
                     </button>
                     <div className="h-64 sm:h-80 bg-section-2 flex items-center justify-center text-foreground/50">larger image</div>
-                    <div className="p-6 sm:p-8 transition-opacity duration-300 ease-out ${overlayShown ? 'opacity-100' : 'opacity-0'}">
+                    <div className={`p-6 sm:p-8 transition-opacity duration-300 ease-out ${overlayShown ? 'opacity-100' : 'opacity-0'}`}>
                       <h3 className="text-2xl font-bold text-[var(--cs-cyan)]">{e.title}</h3>
                       <p className="text-sm text-foreground/70 mt-1">{e.date} • Participants: {e.participants}</p>
                       <p className="text-foreground/80 mt-3 leading-6">{e.desc}</p>
@@ -234,28 +235,57 @@ export default function AchievementsPage() {
             <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-6 text-center">CS Club Member Achievements</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
-                { name: "Avinaash A", role: "Head Core 2025-", details: ["SEP Intern @ JP Morgan Chase", "JP Morgan Code for Good", "Knight @ Leetcode — 3★ @ CodeChef", "Graduating batch 2026" ] },
-                { name: "Mohammed Shoaib", role: "Core,CP wing 2024-", details: ["SDE Intern @ Switch iT", "Graduating batch 2026"] },
-                { name: "Nivedh Biju", role: "Tech Lead 2025-", details: ["Research Intern @ TCS", "Graduating batch 2026"] },
-                { name: "Rishit Rastogi", role: "Core,AI wing 2024-", details: ["Data Science Intern @ M2P Fintech", "Graduating batch 2026"] },
-                { name: "Dhanya Venkatesh", role: "Core,CP wing 2025-", details: ["DESIS Ascend Fellow ‘24 @ D. E. Shaw", "Hackathon Winner – 1st Place", "Mentee @ Codess.Cafe", "Specialist (1450+) @ Codeforces", "Graduating batch 2027"] },
-                { name: "Anvita Prasad", role: "Joint Core,CP wing 2024-", details: ["C4GT’25 @ SugarLabs", "GHC Scholar ’24 — SheFi Scholar", "Graduating batch 2027"] },
-              ].map((m) => (
-                <div key={m.name} className="rounded-2xl p-6 border border-black/10 dark:border-white/10 card-surface backdrop-blur transition-transform duration-200 hover:scale-[1.01] hover:shadow-xl">
-                  <div className="flex items-start gap-4">
-                    <div className="w-16 h-20 rounded-2xl overflow-hidden bg-section-2 flex items-center justify-center text-foreground/50">img</div>
-                    <div>
-                      <h3 className="text-xl font-bold text-[var(--cs-cyan)]">{m.name}</h3>
-                      <p className="text-sm text-foreground/70">{m.role}</p>
-                      <ul className="mt-2 list-disc list-inside text-foreground/80 space-y-1">
-                        {m.details.map((d) => (
-                          <li key={d}>{d}</li>
-                        ))}
-                      </ul>
+                { name: "Avinaash A", role: "Head Core 2025-2026", details: ["SEP Intern @ JP Morgan Chase", "JP Morgan Code for Good", "Knight @ Leetcode — 3★ @ CodeChef", "Graduating batch 2026" ] },
+                { name: "Mohammed Shoaib", role: "Core,CP wing 2024-2025", details: ["SDE Intern @ Switch iT", "Graduating batch 2026"] },
+                { name: "Nivedh Biju", role: "Tech Lead 2025-2026", details: ["Research Intern @ TCS", "Graduating batch 2026"] },
+                { name: "Rishit Rastogi", role: "Core,AI wing 2024-2025", details: ["Data Science Intern @ M2P Fintech", "Graduating batch 2026"] },
+                { name: "Dhanya Venkatesh", role: "Core,CP wing 2025-2026", details: ["DESIS Ascend Fellow ‘24 @ D. E. Shaw", "Hackathon Winner – 1st Place", "Mentee @ Codess.Cafe", "Specialist (1450+) @ Codeforces", "Graduating batch 2027"] },
+                { name: "Anvita Prasad", role: "Joint Core,CP wing 2024-2025", details: ["C4GT’25 @ SugarLabs", "GHC Scholar ’24 — SheFi Scholar", "Graduating batch 2027"] },
+              ].map((m, idx) => {
+                const isOpen = expandedMemberIndex === idx;
+                const graduating = m.details.find((d) => d.toLowerCase().includes("graduating batch"));
+                return (
+                  <div
+                    key={m.name}
+                    className={`rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 card-surface backdrop-blur transition-all duration-300 cursor-pointer px-6 md:px-8 ${
+                      isOpen ? "py-6 md:py-8" : "py-4 md:py-6"
+                    } ${
+                      isOpen ? "shadow-2xl ring-1 ring-[var(--cs-cyan)]" : "hover:scale-[1.01] hover:shadow-xl"
+                    }`}
+                    onClick={() => setExpandedMemberIndex(isOpen ? null : idx)}
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isOpen}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") setExpandedMemberIndex(isOpen ? null : idx);
+                    }}
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="w-16 h-24 sm:w-20 sm:h-28 md:w-24 md:h-32 rounded-2xl overflow-hidden bg-section-2 flex items-center justify-center text-foreground/50 flex-shrink-0">img</div>
+                      <div className="flex-1">
+                        <h3 className="text-lg md:text-xl font-bold text-[var(--cs-cyan)] leading-tight">{m.name}</h3>
+                        <p className="text-sm text-foreground/70 leading-snug">
+                          {m.role}
+                          {graduating ? <span> • {graduating}</span> : null}
+                        </p>
+
+                        {/* Collapsible achievements and adaptive space below the header */}
+                        <div
+                          className={`overflow-hidden transition-[max-height,opacity,margin] duration-300 ease-out ${
+                            isOpen ? "max-h-[500px] opacity-100 mt-3" : "max-h-0 opacity-0 mt-0"
+                          }`}
+                        >
+                          <ul className="list-disc list-inside text-foreground/80 space-y-1">
+                            {m.details.map((d) => (
+                              <li key={d}>{d}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
 
