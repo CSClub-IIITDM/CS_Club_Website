@@ -141,8 +141,8 @@ export default function Home() {
       {/* Wings */}
       <section id="wings" className="py-20 min-h-[90vh] bg-section-1">
         <div className="mx-auto w-[min(1100px,95%)]">
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--cs-cyan)] mb-10 text-center">Our Wings</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--cs-cyan)] mb-6 text-center">Our Wings</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
               {[
                 { title: "AI", desc: "Exploring ML/AI through projects and papers.", href: "/wings/ai" },
                 { title: "PRIT", desc: "Projects, research and industrial talks.", href: "/wings/prit" },
@@ -152,7 +152,7 @@ export default function Home() {
               ].map((w, idx) => {
                 const isYellow = idx % 2 === 0; // 0,2,4 -> yellow; 1,3 -> blue
                 const base =
-                  "rounded-xl p-7 sm:p-8 min-h-[220px] h-full transition-all hover:-translate-y-0.5 hover:shadow-xl hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] text-center cursor-pointer border border-white/10";
+                  "rounded-xl p-5 sm:p-6 min-h-[180px] flex flex-col justify-center items-center transition-all hover:-translate-y-0.5 hover:shadow-xl hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] text-center cursor-pointer border border-white/10";
                 const color = isYellow
                   ? "bg-[var(--cs-yellow)] text-black"
                   : "bg-[var(--cs-blue)] text-white";
@@ -160,9 +160,9 @@ export default function Home() {
                 if (idx === 3) positionLg += " lg:col-start-2 lg:row-start-2";
                 if (idx === 4) positionLg += " lg:col-start-4 lg:row-start-2";
                 return (
-                  <Link key={w.title} href={w.href} className={`${base} ${color} ${positionLg} block`}>
-                    <h3 className="text-xl font-bold">{w.title}</h3>
-                    <p className="text-base mt-3 opacity-90 leading-6">{w.desc}</p>
+                  <Link key={w.title} href={w.href} className={`${base} ${color} ${positionLg}`}>
+                    <h3 className="text-xl font-bold mb-2">{w.title}</h3>
+                    <p className="text-sm opacity-90">{w.desc}</p>
                   </Link>
                 );
               })}
