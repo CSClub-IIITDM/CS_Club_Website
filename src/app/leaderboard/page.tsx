@@ -4,15 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Squares from "@/components/Squares";
 
-const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/team", label: "Team" },
-  { href: "/#events", label: "Events" },
-  { href: "/leaderboard", label: "Leaderboard" },
-  { href: "/achievements", label: "Achievements" },
-  { href: "/contact", label: "Contact" },
-];
-
 export default function LeaderboardPage() {
 
   const leaderboardData = [
@@ -59,50 +50,6 @@ export default function LeaderboardPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Navbar */}
-      <header className="fixed top-3 inset-x-0 z-50">
-        <div className="relative w-full">
-          <nav className="relative mx-auto w-[min(1100px,95%)] backdrop-blur-xl bg-transparent border border-white/40 dark:border-white/10 rounded-full shadow-md px-4 sm:px-6 py-2 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2">
-              <Image
-                src="/assets/club.png"
-                alt="CS Club Logo"
-                width={40}
-                height={40}
-                className="rounded-full object-contain"
-              />
-            </Link>
-
-            {/* Centered nav links */}
-            <div className="absolute left-1/2 -translate-x-1/2 inset-y-0 hidden md:flex items-center">
-              <ul className="flex items-center gap-10">
-                {NAV_LINKS.map((l) => (
-                  <li key={l.label} className="text-center">
-                    <Link
-                      href={l.href}
-                      className={`nav-link text-base md:text-lg font-semibold transition-colors ${
-                        l.href === "/leaderboard" 
-                          ? "text-[var(--cs-cyan)]" 
-                          : "text-foreground/80 hover:text-[var(--cs-cyan)]"
-                      }`}
-                    >
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <Image
-              src="/assets/col.png"
-              alt="IIITDMK Logo"
-              width={40}
-              height={40}
-              className="rounded-full object-contain"
-            />
-          </nav>
-        </div>
-      </header>
 
       {/* Main Content */}
       <main className="pt-32 pb-16 min-h-screen relative">
