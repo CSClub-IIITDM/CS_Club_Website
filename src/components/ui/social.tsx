@@ -19,7 +19,7 @@ interface SocialConfig {
 
 const SOCIAL_CONFIG: Record<SocialPlatform, SocialConfig> = {
   github: {
-    url: 'https://github.com',
+    url: 'https://github.com/CSClub-IIITDM',
     displayName: 'GitHub',
     color: 'hover:text-[#333] dark:hover:text-[#f5f5f5]',
     icon: (
@@ -31,7 +31,7 @@ const SOCIAL_CONFIG: Record<SocialPlatform, SocialConfig> = {
     ),
   },
   linkedin: {
-    url: 'https://linkedin.com',
+    url: 'https://www.linkedin.com/company/cs-club-iiitdm-kancheepuram/',
     displayName: 'LinkedIn',
     color: 'hover:text-[#0077b5]',
     icon: (
@@ -39,7 +39,7 @@ const SOCIAL_CONFIG: Record<SocialPlatform, SocialConfig> = {
     ),
   },
   instagram: {
-    url: 'https://instagram.com',
+    url: 'https://www.instagram.com/cs.club.iiitdm/?hl=en',
     displayName: 'Instagram',
     color: 'hover:text-[#e1306c]',
     icon: (
@@ -51,7 +51,7 @@ const SOCIAL_CONFIG: Record<SocialPlatform, SocialConfig> = {
     ),
   },
   youtube: {
-    url: 'https://youtube.com',
+    url: 'https://www.youtube.com',
     displayName: 'YouTube',
     color: 'hover:text-[#ff0000]',
     icon: (
