@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { SocialLinks, SocialPlatform } from '@/components/ui/social';
 import Squares from '@/components/Squares';
 
 export default function ContactPage() {
@@ -28,37 +28,12 @@ export default function ContactPage() {
     setFormData({ email: '', subject: '', content: '' });
   };
 
-  const socialMediaLinks = [
-    {
-      name: 'GitHub',
-      url: 'https://github.com',
-      icon: '/github.svg',
-      color: 'hover:text-[var(--cs-yellow)]'
-    },
-    {
-      name: 'LinkedIn',
-      url: 'https://linkedin.com',
-      icon: '/linkedin.svg',
-      color: 'hover:text-[var(--cs-yellow)]'
-    },
-    {
-      name: 'Twitter',
-      url: 'https://twitter.com',
-      icon: '/twitter.svg',
-      color: 'hover:text-[var(--cs-yellow)]'
-    },
-    {
-      name: 'Instagram',
-      url: 'https://instagram.com',
-      icon: '/instagram.svg',
-      color: 'hover:text-[var(--cs-yellow)]'
-    },
-    {
-      name: 'Discord',
-      url: 'https://discord.com',
-      icon: '/discord.svg',
-      color: 'hover:text-[var(--cs-yellow)]'
-    }
+  // Define the social media platforms to display
+  const socialPlatforms: SocialPlatform[] = [
+    'github',
+    'linkedin',
+    'instagram',
+    'youtube'
   ];
 
   return (
@@ -161,26 +136,12 @@ export default function ContactPage() {
             <p className="text-lg text-foreground/70 mb-12 max-w-2xl mx-auto">
               Follow us on social media to stay updated with our latest events, projects, and announcements.
             </p>
-            
-            <div className="flex justify-center items-center gap-8 flex-wrap">
-              {socialMediaLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group p-4 rounded-2xl backdrop-blur-xl bg-white/10 dark:bg-black/20 border border-white/20 hover:border-[var(--cs-yellow)] transition-all duration-300 hover:scale-110 ${social.color}`}
-                >
-                  <div className="w-12 h-12 flex items-center justify-center">
-                    <div className="text-3xl font-bold text-foreground/70 group-hover:text-[var(--cs-yellow)] transition-colors">
-                      {social.name.charAt(0)}
-                    </div>
-                  </div>
-                  <p className="text-sm font-medium mt-2 text-foreground/70 group-hover:text-[var(--cs-yellow)] transition-colors">
-                    {social.name}
-                  </p>
-                </a>
-              ))}
+            <div className="mt-6">
+              <SocialLinks 
+                platforms={socialPlatforms}
+                className="justify-center"
+                size={8}
+              />
             </div>
           </div>
         </section>
