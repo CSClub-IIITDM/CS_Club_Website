@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import Footer from "@/components/Footer";
 import { useEffect, useState } from "react";
 import Squares from "@/components/Squares";
 import LeaderboardSection from "@/components/Leaderboard";
@@ -285,12 +286,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer id="contact" className="py-12">
-        <div className="mx-auto w-[min(1100px,95%)]">
-          <p className="text-sm text-center">© {new Date().getFullYear()} CS Club IIITDM Kancheepuram</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
