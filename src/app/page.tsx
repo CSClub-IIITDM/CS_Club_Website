@@ -141,7 +141,7 @@ export default function Home() {
       </section>
 
       {/* Wings */}
-      <section id="wings" className="py-40 min-h-[90vh] bg-section-1">
+      <section id="wings" className="py-30 min-h-screen bg-section-1">
         <div className="mx-auto w-[min(1100px,95%)]">
           <h2 className="text-3xl sm:text-4xl font-bold text-[var(--cs-cyan)] mb-6 text-center">Our Wings</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
@@ -256,7 +256,7 @@ export default function Home() {
       </section>
 
       {/* Leaderboard CTA */}
-      <section id="leaderboard" className="py-20 min-h-[90vh] bg-section-1">
+      <section id="leaderboard" className="py-25 min-h-screen bg-section-1">
         <div className="mx-auto w-[min(1100px,95%)]">
           <h2 className="text-3xl sm:text-4xl font-bold text-[var(--cs-cyan)] mb-10 text-center">Leaderboard</h2>
           {(() => {
@@ -280,57 +280,12 @@ export default function Home() {
             ];
             return <LeaderboardSection categories={categories} />;
           })()}
-          <div className="mt-6 text-center">
-            <Link href="/leaderboard" className="btn btn-primary">View full leaderboards</Link>
+          <div className="mt-15 text-center">
+            <Link href="/leaderboard" className="btn btn-primary">View all leaderboards</Link>
           </div>
         </div>
       </section>
 
-      {/* Achievements (By the Numbers) */}
-      <section id="achievements" className="py-16 min-h-[70vh] bg-section-2">
-        <div className="mx-auto w-[min(1100px,95%)] relative z-10">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-[var(--cs-cyan)] text-center mb-2">Achievements</h2>
-            <p className="text-foreground/70">A snapshot of what we've achieved together.</p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-            {(
-              [
-                { title: "Competitions Conducted", value: "20+", bg: "#00BFFF", text: "#FFFFFF" },
-                { title: "Sessions Conducted", value: "30+", bg: "#FFD700", text: "#000000" },
-                { title: "Participants Engaged", value: "1000+", bg: "#00BFFF", text: "#FFFFFF" },
-              ] as { title: string; value: string; bg: string; text: string }[]
-            ).map((card) => {
-              const isLightText = card.text.toLowerCase() === "#ffffff";
-              const numberShadow = isLightText
-                ? "0 0 16px rgba(255,255,255,0.35)"
-                : "0 0 16px rgba(0,0,0,0.25)";
-              return (
-                <div
-                  key={card.title}
-                  className="w-full sm:w-[340px] md:w-[360px] lg:w-[360px] h-[120px] rounded-2xl shadow-md p-6 flex flex-col items-center justify-center text-center transform transition-transform duration-200 hover:scale-105 hover:shadow-xl"
-                  style={{ backgroundColor: card.bg, color: card.text }}
-                >
-                  <div
-                    className="font-extrabold text-3xl sm:text-4xl md:text-5xl leading-none"
-                    style={{ color: card.text, textShadow: numberShadow }}
-                  >
-                    {card.value}
-                  </div>
-                  <div className="mt-3 text-xs sm:text-sm md:text-base font-semibold opacity-90 uppercase tracking-wide" style={{ color: card.text }}>
-                    {card.title}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link href="/achievements" className="btn btn-primary">View full achievements</Link>
-          </div>
-        </div>
-      </section>
 
       <Footer />
     </div>
