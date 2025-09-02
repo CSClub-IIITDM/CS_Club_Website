@@ -55,10 +55,10 @@ export default function AchievementsPage() {
 
           {/* Stats - styled like reference image, content unchanged */}
           <section className=" pt-10 min-h-screen">
-          <div className="text-center">
-            <h1 className="animated-gradient-text text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4">Club Achievements</h1>
-          </div>
-            <div className="text-center mb-8">
+            <div className="text-center">
+              <h1 className="animated-gradient-text text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4">Club Achievements</h1>
+            </div>
+            <div className="text-center pt-10 mb-8">
               <h2 className="pt-5 text-3xl md:text-4xl font-extrabold text-white">By the Numbers</h2>
               <p className="text-foreground/70 mt-2">A snapshot of what we've achieved together.</p>
             </div>
@@ -96,20 +96,8 @@ export default function AchievementsPage() {
             </div>
           </section>
 
-          {/* About the Club */}
-          <section className="mt-[-10vh] mb-12">
-              <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-4 text-center">About the Club</h2>
-            <div className="rounded-2xl p-6 border border-black/10 dark:border-white/10 card-surface backdrop-blur transition-transform duration-200 hover:scale-[1.01] hover:shadow-xl mx-auto w-[min(100vw,95%)]">
-              <p className="text-foreground/80 leading-7">
-                CS Club IIITDMK is the official computing club of IIITDM Kancheepuram. With 30+ active leads and coordinators,
-                the club serves the entire student community. We promote a self-learning ecosystem through technical sessions,
-                contests, industry talks, and hands-on workshops aimed at preparing students for real-world computing challenges.
-              </p>
-            </div>
-          </section>
-
           {/* Events Conducted */}
-          <section className="mb-12">
+          <section className="mb-12 mt-[-15vh]">
             <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-6 text-center">Events Conducted</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mx-auto w-[min(100vw,95%)] justify-items-center items-center">
               {[
