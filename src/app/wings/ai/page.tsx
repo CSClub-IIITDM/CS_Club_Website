@@ -172,9 +172,9 @@ export default function AIPage() {
                     height={250} 
                     className="w-full h-48 object-cover" 
                   />
-                  <div className="absolute top-3 right-3 bg-[var(--cs-cyan)] text-white text-sm px-3 py-1 rounded-full font-semibold">
+                  {/* <div className="absolute top-3 right-3 bg-[var(--cs-cyan)] text-white text-sm px-3 py-1 rounded-full font-semibold">
                     Session
-                  </div>
+                  </div> */}
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-[var(--cs-blue)] mb-2">{session.title}</h3>
@@ -205,9 +205,9 @@ export default function AIPage() {
                     height={300} 
                     className="w-full h-56 object-cover" 
                   />
-                  <div className="absolute top-3 right-3 bg-[var(--cs-yellow)] text-black text-sm px-3 py-1 rounded-full font-semibold">
+                  {/* <div className="absolute top-3 right-3 bg-[var(--cs-yellow)] text-black text-sm px-3 py-1 rounded-full font-semibold">
                     Hackathon
-                  </div>
+                  </div> */}
                 </div>
                 <div className="p-6">
                   <h3 className="text-2xl font-bold text-[var(--cs-blue)] mb-2">{hackathon.title}</h3>
@@ -221,7 +221,7 @@ export default function AIPage() {
       </section>
 
       {/* Back to Home Button */}
-      <section className="py-16 bg-section-1">
+      {/* <section className="py-16 bg-section-1">
         <div className="mx-auto w-[min(1100px,95%)] text-center">
           <Link 
             href="/" 
@@ -230,7 +230,7 @@ export default function AIPage() {
             ← Back to Home
           </Link>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }

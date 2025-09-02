@@ -173,9 +173,9 @@ export default function NetworkingPage() {
                     height={250} 
                     className="w-full h-48 object-cover" 
                   />
-                  <div className="absolute top-3 right-3 bg-[var(--cs-cyan)] text-white text-sm px-3 py-1 rounded-full font-semibold">
+                  {/* <div className="absolute top-3 right-3 bg-[var(--cs-cyan)] text-white text-sm px-3 py-1 rounded-full font-semibold">
                     Design
-                  </div>
+                  </div> */}
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-[var(--cs-blue)] mb-2">{project.title}</h3>
@@ -195,20 +195,20 @@ export default function NetworkingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {socialMediaData.map((project, index) => (
               <div
-                key={event.title}
+                key={project.title}
                 className="rounded-2xl p-0 border border-black/10 dark:border-white/10 card-surface backdrop-blur transition-all hover:shadow-xl hover:ring-4 ring-brand-yellow-hover overflow-hidden"
               >
                 <div className="relative">
                   <Image 
-                    src={event.image} 
-                    alt={event.title} 
+                    src={project.image} 
+                    alt={project.title} 
                     width={600} 
                     height={300} 
                     className="w-full h-56 object-cover" 
                   />
-                  <div className="absolute top-3 right-3 bg-[var(--cs-yellow)] text-black text-sm px-3 py-1 rounded-full font-semibold">
+                  {/* <div className="absolute top-3 right-3 bg-[var(--cs-yellow)] text-black text-sm px-3 py-1 rounded-full font-semibold">
                     Major Event
-                  </div>
+                  </div> */}
                 </div>
                 <div className="p-6">
                   <h3 className="text-2xl font-bold text-[var(--cs-blue)] mb-2">{project.title}</h3>
@@ -222,7 +222,7 @@ export default function NetworkingPage() {
       </section>
 
       {/* Back to Home Button */}
-      <section className="py-16 bg-section-1">
+      {/* <section className="py-16 bg-section-1">
         <div className="mx-auto w-[min(1100px,95%)] text-center">
           <Link 
             href="/" 
@@ -231,7 +231,7 @@ export default function NetworkingPage() {
             ← Back to Home
           </Link>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }
