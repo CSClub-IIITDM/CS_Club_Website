@@ -126,19 +126,18 @@ export default function NetworkingPage() {
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold text-[var(--cs-blue)] mb-6">About Networking Wing</h2>
             <p className="text-foreground/80 leading-7 mb-4">
-              The Networking Wing is the creative and publicity powerhouse of CS Club, responsible for 
-              all visual communication, social media presence, and promotional activities. We handle 
-              everything from poster design to brand identity, ensuring the club maintains a professional 
-              and engaging public image.
+              The Networking Wing is the bridge between students, alumni, and industry professionals at CS Club. 
+              We focus on creating meaningful connections and opportunities for career growth through various 
+              networking events, mentorship programs, and professional development workshops.
             </p>
             <p className="text-foreground/80 leading-7 mb-4">
-              Our wing creates stunning designs for events, manages social media campaigns, and develops 
-              marketing materials that effectively communicate CS Club's activities and achievements. 
-              We work closely with all other wings to promote their events and initiatives.
+              Our wing organizes networking mixers, alumni talks, and industry connect sessions that help 
+              students build their professional network. We also facilitate mentorship programs that connect 
+              students with experienced professionals in their field of interest.
             </p>
             <p className="text-foreground/80 leading-7">
-              Join us in shaping CS Club's visual identity and digital presence, while developing 
-              valuable skills in graphic design, social media marketing, and brand communication.
+              Join us to expand your professional network, gain industry insights, and discover new career 
+              opportunities in the tech industry.
             </p>
           </div>
           <div className="justify-self-end">
