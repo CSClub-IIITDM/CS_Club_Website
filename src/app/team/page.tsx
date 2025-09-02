@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Squares from "@/components/Squares";
+import Footer from "@/components/Footer";
 
 export default function TeamPage() {
 
@@ -595,16 +596,17 @@ export default function TeamPage() {
           </section>
 
           {/* Back to Home Button */}
-          <div className="text-center">
+          {/* <div className="text-center">
             <Link 
               href="/" 
               className="btn btn-primary px-8 py-3 text-lg hover:scale-105 transition-transform"
             >
               ← Back to Home
             </Link>
-          </div>
+          </div> */}
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

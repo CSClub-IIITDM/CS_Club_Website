@@ -130,7 +130,7 @@ export default function ContactPage() {
         </section>
 
         {/* Social Media Section */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-bold text-[var(--cs-blue)] mb-8">Connect With Us</h2>
             <p className="text-lg text-foreground/70 mb-12 max-w-2xl mx-auto">
@@ -146,15 +146,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Back to Home Button */}
-        <div className="text-center mb-16">
-          <Link 
-            href="/" 
-            className="btn btn-primary px-8 py-3 text-lg hover:scale-105 transition-transform"
-          >
-            ← Back to Home
-          </Link>
-        </div>
+        
         </div>
       </main>
     </div>

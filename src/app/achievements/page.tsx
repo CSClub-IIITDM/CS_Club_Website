@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Squares from "@/components/Squares";
 import { useEffect, useState } from "react";
+import Footer from "@/components/Footer";
 
 export default function AchievementsPage() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
@@ -50,15 +51,15 @@ export default function AchievementsPage() {
 
         <div className="mx-auto w-[min(1100px,95%)] relative z-10">
           {/* Title */}
-          <div className="text-center mb-12">
-            <h1 className="animated-gradient-text text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4">Club Achievements</h1>
-            <p className="text-xl text-foreground/70 max-w-3xl mx-auto">Highlights from 2024 and beyond</p>
-          </div>
+          
 
           {/* Stats - styled like reference image, content unchanged */}
-          <section className="mb-12">
+          <section className=" pt-10 min-h-screen">
+          <div className="text-center">
+            <h1 className="animated-gradient-text text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4">Club Achievements</h1>
+          </div>
             <div className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-extrabold text-white">By the Numbers</h2>
+              <h2 className="pt-5 text-3xl md:text-4xl font-extrabold text-white">By the Numbers</h2>
               <p className="text-foreground/70 mt-2">A snapshot of what we've achieved together.</p>
             </div>
 
@@ -77,7 +78,7 @@ export default function AchievementsPage() {
                 return (
                   <div
                     key={card.title}
-                    className="w-full sm:w-[340px] md:w-[360px] lg:w-[360px] h-[120px] rounded-2xl shadow-md p-6 flex flex-col items-center justify-center text-center transform transition-transform duration-200 hover:scale-105 hover:shadow-xl"
+                    className="w-full sm:w-[260px] md:w-[300px] lg:w-[300px] h-[180px] rounded-2xl shadow-md p-6 flex flex-col items-center justify-center text-center transform transition-transform duration-200 hover:scale-105 hover:shadow-xl"
                     style={{ backgroundColor: card.bg, color: card.text }}
                   >
                     <div
@@ -96,9 +97,9 @@ export default function AchievementsPage() {
           </section>
 
           {/* About the Club */}
-          <section className="mb-12">
-            <div className="rounded-2xl p-6 border border-black/10 dark:border-white/10 card-surface backdrop-blur transition-transform duration-200 hover:scale-[1.01] hover:shadow-xl">
-              <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-4">About the Club</h2>
+          <section className="mt-[-10vh] mb-12">
+              <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-4 text-center">About the Club</h2>
+            <div className="rounded-2xl p-6 border border-black/10 dark:border-white/10 card-surface backdrop-blur transition-transform duration-200 hover:scale-[1.01] hover:shadow-xl mx-auto w-[min(100vw,95%)]">
               <p className="text-foreground/80 leading-7">
                 CS Club IIITDMK is the official computing club of IIITDM Kancheepuram. With 30+ active leads and coordinators,
                 the club serves the entire student community. We promote a self-learning ecosystem through technical sessions,
@@ -110,7 +111,7 @@ export default function AchievementsPage() {
           {/* Events Conducted */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-6 text-center">Events Conducted</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mx-auto w-[min(100vw,95%)] justify-items-center items-center">
               {[
                 { title: "CP Contest for Second Years", date: "22-Aug-2024", participants: "50+", desc: "A beginner-friendly programming contest focused on improving problem-solving skills among second-year students." },
                 { title: "Intro to AI Session", date: "18-Oct-2024", participants: "40+", desc: "An introductory session on the fundamentals and applications of artificial intelligence." },
@@ -257,17 +258,10 @@ export default function AchievementsPage() {
           </section>
 
           {/* Looking Ahead */}
-          <section>
-            <div className="rounded-2xl p-6 border border-black/10 dark:border-white/10 card-surface backdrop-blur transition-transform duration-200 hover:scale-[1.01] hover:shadow-xl">
-              <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-4">Looking Ahead</h2>
-              <p className="text-foreground/80 leading-7">
-                We continue to grow as a community of passionate learners and problem solvers. Upcoming plans include advanced workshops,
-                inter-club collaborations, alumni sessions, and open-source initiatives.
-              </p>
-            </div>
-          </section>
+          
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

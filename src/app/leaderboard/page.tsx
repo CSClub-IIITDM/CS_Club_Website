@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Squares from "@/components/Squares";
+import Footer from "@/components/Footer";
 
 export default function LeaderboardPage() {
 
@@ -125,15 +126,7 @@ export default function LeaderboardPage() {
             ))}
           </div>
 
-          {/* Back to Home Button */}
-          <div className="mt-12 text-center">
-            <Link 
-              href="/" 
-              className="btn btn-primary px-8 py-3 text-lg hover:scale-105 transition-transform"
-            >
-              ← Back to Home
-            </Link>
-          </div>
+          
         </div>
       </main>
     </div>

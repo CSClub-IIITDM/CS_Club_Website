@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Squares from "@/components/Squares";
 import { PAST_EVENTS, UPCOMING_EVENTS } from "@/data/events";
+import Footer from '@/components/Footer';
 
 const EventCarouselCard = ({
   title,
@@ -146,32 +147,106 @@ export default function EventsPage() {
 
         <div className="mx-auto w-[min(1100px,95%)] relative z-10">
           {/* Title */}
-          <div className="text-center mb-12">
+          <div className="text-center pb-10">
             <h1 className="animated-gradient-text text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4">Our Events</h1>
-            <p className="text-xl text-foreground/70 max-w-3xl mx-auto">Highlights from 2024 and beyond</p>
           </div>
 
           {/* Past and Upcoming Events Carousel */}
-          <section className="mb-16">
-            <div className="grid md:grid-cols-2 gap-6">
-              <EventCarouselCard
-                title="Past Events"
-                previews={PAST_EVENTS}
-                ringClass="ring-brand-hover"
-                cta="View Event Details"
-              />
-              <EventCarouselCard
-                title="Upcoming Events"
-                previews={UPCOMING_EVENTS}
-                ringClass="ring-brand-hover"
-                cta="Register Now"
-              />
-            </div>
-          </section>
+          <section id="events" className="min-h-[70vh] ">
+                  <div className="mx-auto w-[min(1100px,95%)]">          
+                    {/* Small carousel card component */}
+                    {/* Using placeholder images; replace with real event thumbnails later */}
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {(() => {
+                        type EventPreview = { title: string; date: string; img: string };
+          
+                        const past: EventPreview[] = [
+                          { title: "Intro to CP", date: "Jan 2025", img: "https://placehold.co/640x360/0047AB/FFFFFF?text=Past+1" },
+                          { title: "Git & OSS", date: "Feb 2025", img: "https://placehold.co/640x360/00AEEF/FFFFFF?text=Past+2" },
+                          { title: "AI Workshop", date: "Mar 2025", img: "https://placehold.co/640x360/0047AB/FFFFFF?text=Past+3" },
+                        ];
+                        const upcoming: EventPreview[] = [
+                          { title: "Hack Night", date: "Sep 2025", img: "https://placehold.co/640x360/FFF200/0A0A0A?text=Upcoming+1" },
+                          { title: "CF Ladder", date: "Oct 2025", img: "https://placehold.co/640x360/00AEEF/FFFFFF?text=Upcoming+2" },
+                          { title: "OSS Sprint", date: "Nov 2025", img: "https://placehold.co/640x360/FFF200/0A0A0A?text=Upcoming+3" },
+                        ];
+          
+                        const EventCarouselCard = ({
+                          title,
+                          previews,
+                          ringClass,
+                          cta,
+                        }: {
+                          title: string;
+                          previews: EventPreview[];
+                          ringClass: string;
+                          cta: string;
+                        }) => {
+                          const [index, setIndex] = useState(0);
+                          const onPrev = () => setIndex((p) => (p - 1 + previews.length) % previews.length);
+                          const onNext = () => setIndex((p) => (p + 1) % previews.length);
+                          const current = previews[index];
+                          return (
+                            <div>
+                            <div className={`relative rounded-2xl overflow-hidden card-surface backdrop-blur transition-all hover:shadow-xl hover:ring-4 ${ringClass}`}>
+                              <div className="relative h-80 w-full flex justify-center items-center">
+                                <Image 
+                                  src={current.img} 
+                                  alt={current.title} 
+                                  fill 
+                                  className="object-cover" 
+                                  unoptimized 
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-transparent">
+                                  <div className="p-6">
+                                    <h3 className="text-2xl font-bold text-white text-center drop-shadow-md">{title}</h3>
+                                    <p className="mt-2 text-white/90 text-center drop-shadow-md">Swipe through a quick preview.</p>
+                                  </div>
+                                </div>
+                                <div className="absolute inset-0 flex items-center justify-between px-2">
+                                  <button aria-label="Previous" onClick={onPrev} className="rounded-full bg-black/40 p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30">
+                                    <img src="/assets/arrow-svg-left.svg" alt="Previous" className="w-6 h-6 hover:text-white" />
+                                  </button>
+                                  <button aria-label="Next" onClick={onNext} className="rounded-full bg-black/40 p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30">
+                                    <img src="/assets/arrow-svg-right.svg" alt="Next" className="w-6 h-6 hover:text-white" />
+                                  </button>
+                                </div>
+                                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/50 text-white text-xs px-2 py-1 rounded">
+                                  {current.title} • {current.date}
+                                </div>
+                              </div>
+                            </div>
+                              <div className="p-6">
+                                <a href="#" className="btn btn-primary w-full justify-center">{cta}</a>
+                              </div>
+                            </div>
+                          );
+                        };
+          
+                        return [
+                          <EventCarouselCard
+                            key="past"
+                            title="Past Events"
+                            previews={past}
+                            ringClass="ring-brand-hover"
+                            cta="All past events"
+                          />,
+                          <EventCarouselCard
+                            key="upcoming"
+                            title="Upcoming Events"
+                            previews={upcoming}
+                            ringClass="ring-brand-yellow-hover"
+                            cta="All upcoming events"
+                          />,
+                        ];
+                      })()}
+                    </div>
+                  </div>
+                </section>
 
           {/* 2024-25 Highlights */}
           <section className="mb-16">
-            <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-6 text-center">2024-25 Highlights</h2>
+            <h2 className="pb-5 text-3xl font-bold text-[var(--cs-cyan)] mb-6 text-center">2024-25 Highlights</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {events.highlights.map((event, index) => (
                 <div
@@ -228,21 +303,10 @@ export default function EventsPage() {
             </div>
           </section>
 
-          {/* Call to Action */}
-          <div className="mt-16 text-center">
-            <h3 className="text-2xl font-bold mb-4">Want to stay updated on upcoming events?</h3>
-            <p className="text-foreground/80 mb-6 max-w-2xl mx-auto">
-              Join our community to get notifications about upcoming workshops, competitions, and other exciting events.
-            </p>
-            <Link 
-              href="/contact" 
-              className="inline-block bg-[var(--cs-cyan)] hover:bg-[var(--cs-cyan-dark)] text-white font-semibold px-6 py-3 rounded-lg transition-colors"
-            >
-              Contact Us
-            </Link>
-          </div>
+          
         </div>
       </main>
+      <Footer />
     </div>
   );
 }
