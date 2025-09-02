@@ -210,23 +210,35 @@ export default function Home() {
                 const onNext = () => setIndex((p) => (p + 1) % previews.length);
                 const current = previews[index];
                 return (
-                  <div
-                    className={`relative rounded-2xl p-0 border border-black/10 dark:border-white/10 card-surface backdrop-blur transition-all hover:shadow-xl hover:ring-4 ${ringClass}`}
-                  >
-                    <div className="p-6">
-                      <h3 className="text-2xl font-bold text-[var(--cs-blue)] text-center">{title}</h3>
-                      <p className="mt-2 text-foreground/80 text-center">Swipe through a quick preview.</p>
-                    </div>
-                    <div className="relative">
-                      <Image src={current.img} alt={current.title} width={1280} height={720} className="w-full h-56 object-cover" unoptimized />
+                  <div>
+                  <div className={`relative rounded-2xl overflow-hidden card-surface backdrop-blur transition-all hover:shadow-xl hover:ring-4 ${ringClass}`}>
+                    <div className="relative h-80 w-full flex justify-center items-center">
+                      <Image 
+                        src={current.img} 
+                        alt={current.title} 
+                        fill 
+                        className="object-cover" 
+                        unoptimized 
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-transparent">
+                        <div className="p-6">
+                          <h3 className="text-2xl font-bold text-white text-center drop-shadow-md">{title}</h3>
+                          <p className="mt-2 text-white/90 text-center drop-shadow-md">Swipe through a quick preview.</p>
+                        </div>
+                      </div>
                       <div className="absolute inset-0 flex items-center justify-between px-2">
-                        <button aria-label="Previous" onClick={onPrev} className="rounded-full bg-black/40 text-white p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30">◀</button>
-                        <button aria-label="Next" onClick={onNext} className="rounded-full bg-black/40 text-white p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30">▶</button>
+                        <button aria-label="Previous" onClick={onPrev} className="rounded-full bg-black/40 p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30">
+                          <img src="/assets/arrow-svg-left.svg" alt="Previous" className="w-6 h-6 hover:text-white" />
+                        </button>
+                        <button aria-label="Next" onClick={onNext} className="rounded-full bg-black/40 p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30">
+                          <img src="/assets/arrow-svg-right.svg" alt="Next" className="w-6 h-6 hover:text-white" />
+                        </button>
                       </div>
                       <div className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/50 text-white text-xs px-2 py-1 rounded">
                         {current.title} • {current.date}
                       </div>
                     </div>
+                  </div>
                     <div className="p-6">
                       <a href="#" className="btn btn-primary w-full justify-center">{cta}</a>
                     </div>
