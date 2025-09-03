@@ -20,12 +20,45 @@ export default function ContactPage() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{ success: boolean; message: string } | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically send the email
-    console.log('Form submitted:', formData);
-    // Reset form
-    setFormData({ email: '', subject: '', content: '' });
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Something went wrong');
+      }
+
+      setSubmitStatus({
+        success: true,
+        message: 'Message sent successfully! We will get back to you soon.'
+      });
+      
+      // Reset form
+      setFormData({ email: '', subject: '', content: '' });
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      setSubmitStatus({
+        success: false,
+        message: error instanceof Error ? error.message : 'Failed to send message. Please try again.'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // Define the social media platforms to display
@@ -117,13 +150,20 @@ export default function ContactPage() {
                 />
               </div>
 
-              <div className="text-center">
+              <div className="text-center space-y-4">
                 <button
                   type="submit"
-                  className="px-8 py-3 bg-[var(--cs-yellow)] text-black font-bold rounded-xl hover:bg-[var(--cs-yellow)]/90 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+                  disabled={isSubmitting}
+                  className={`px-8 py-3 bg-[var(--cs-yellow)] text-black font-bold rounded-xl hover:bg-[var(--cs-yellow)]/90 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
                 >
-                  Send Message
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
                 </button>
+                
+                {submitStatus && (
+                  <div className={`p-3 rounded-lg text-sm ${submitStatus.success ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                    {submitStatus.message}
+                  </div>
+                )}
               </div>
             </form>
           </div>
