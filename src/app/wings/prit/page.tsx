@@ -59,7 +59,7 @@ export default function PRITPage() {
           <nav className="relative mx-auto w-[min(1100px,95%)] backdrop-blur-xl bg-transparent border border-white/40 dark:border-white/10 rounded-full shadow-md px-4 sm:px-6 py-2 flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2">
               <Image
-                src="/assets/club.png"
+                src="/assets/CS_club_logo.svg"
                 alt="CS Club Logo"
                 width={40}
                 height={40}
@@ -84,7 +84,7 @@ export default function PRITPage() {
             </div>
 
             <Image
-              src="/assets/col.png"
+              src="/assets/IIITDM _logo.svg"
               alt="IIITDMK Logo"
               width={40}
               height={40}

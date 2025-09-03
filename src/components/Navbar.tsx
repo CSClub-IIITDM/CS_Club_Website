@@ -21,14 +21,16 @@ export default function Navbar() {
     <header className="fixed top-3 inset-x-0 z-50">
       <div className="relative w-full">
         <nav className="relative mx-auto w-[min(1100px,95%)] backdrop-blur-xl bg-transparent border border-white/40 dark:border-white/10 rounded-full shadow-md px-4 sm:px-6 py-2 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <Image
-              src="/assets/club.png"
-              alt="CS Club Logo"
-              width={40}
-              height={40}
-              className="rounded-full object-contain"
-            />
+          <Link href="/" className="flex items-center gap-2 h-10">
+            <div className="relative w-10 h-10 flex items-center justify-center">
+              <Image
+                src="/assets/CS_club_logo.svg"
+                alt="CS Club Logo"
+                width={36}
+                height={36}
+                className="object-contain max-h-full"
+              />
+            </div>
           </Link>
 
           {/* Centered nav links */}
@@ -48,7 +50,7 @@ export default function Navbar() {
           </div>
 
           <Image
-            src="/assets/col.png"
+            src="/assets/IIITDM _logo.svg"
             alt="IIITDMK Logo"
             width={40}
             height={40}

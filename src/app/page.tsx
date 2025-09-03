@@ -134,7 +134,7 @@ export default function Home() {
           </section>
           {/* <div className="justify-self-end">
             <div className="rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 card-surface w-full max-w-md">
-              <Image src="/assets/club.png" alt="CS Club Logo" width={640} height={400} className="object-contain bg-white dark:bg-black p-6" />
+              <Image src="/assets/CS_club_logo.svg" alt="CS Club Logo" width={640} height={400} className="object-contain bg-white dark:bg-black p-6" />
             </div>
           </div> */}
         </div>
