@@ -132,11 +132,6 @@ export default function Home() {
               </div>
             </div>
           </section>
-          {/* <div className="justify-self-end">
-            <div className="rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 card-surface w-full max-w-md">
-              <Image src="/assets/CS_club_logo.svg" alt="CS Club Logo" width={640} height={400} className="object-contain bg-white dark:bg-black p-6" />
-            </div>
-          </div> */}
         </div>
       </section>
 
@@ -173,10 +168,8 @@ export default function Home() {
       </section>
 
       {/* Events */}
-      <section id="events" className="py-20 min-h-[90vh] bg-section-2">
+      <section id="events" className="min-h-[70vh] ">
         <div className="mx-auto w-[min(1100px,95%)]">
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--cs-cyan)] mb-10 text-center">Events</h2>
-
           {/* Small carousel card component */}
           {/* Using placeholder images; replace with real event thumbnails later */}
           <div className="grid md:grid-cols-1 gap-6">
@@ -184,11 +177,23 @@ export default function Home() {
               type EventPreview = { title: string; date: string; img: string };
 
               const past: EventPreview[] = [
-                { title: "Intro to CP", date: "Jan 2025", img: "https://placehold.co/640x360/0047AB/FFFFFF?text=Past+1" },
-                { title: "Git & OSS", date: "Feb 2025", img: "https://placehold.co/640x360/00AEEF/FFFFFF?text=Past+2" },
-                { title: "AI Workshop", date: "Mar 2025", img: "https://placehold.co/640x360/0047AB/FFFFFF?text=Past+3" },
+                {
+                  title: "Back to College CP Contest",
+                  date: "Aug 2025",
+                  img: "/assets/events/BTCPC_stage_1.jpg"
+                },
+                {
+                  title: "Data Science Workshop",
+                  date: "Aug 2025",
+                  img: "/assets/events/DS_stage_1.jpg"
+                },
+                {
+                  title: "Exploratory Data Analysis",
+                  date: "Aug 2025",
+                  img: "/assets/events/EDA_stage_1.jpg"
+                },
               ];
-            
+
               const EventCarouselCard = ({
                 title,
                 previews,
@@ -206,36 +211,30 @@ export default function Home() {
                 const current = previews[index];
                 return (
                   <div>
-                  <div className={`relative rounded-2xl overflow-hidden card-surface backdrop-blur transition-all hover:shadow-xl hover:ring-4 ${ringClass}`}>
-                    <div className="relative h-80 w-full flex justify-center items-center">
-                      <Image 
-                        src={current.img} 
-                        alt={current.title} 
-                        fill 
-                        className="object-cover" 
-                        unoptimized 
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-transparent">
-                        <div className="p-6">
-                          <h3 className="text-2xl font-bold text-white text-center drop-shadow-md">{title}</h3>
-                          <p className="mt-2 text-white/90 text-center drop-shadow-md">Swipe through a quick preview.</p>
+                    <div className={`relative rounded-2xl overflow-hidden card-surface backdrop-blur transition-all hover:shadow-xl hover:ring-4 ${ringClass}`}>
+                      <div className="relative h-96 w-full flex justify-center items-center overflow-hidden">
+                        <Image
+                          src={current.img}
+                          alt={current.title}
+                          fill
+                          className="object-cover"
+                          unoptimized
+                        />
+                        <div className="absolute inset-0 flex items-center justify-between px-2">
+                          <button aria-label="Previous" onClick={onPrev} className="rounded-full bg-black/40 p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30">
+                            <img src="/assets/arrow-svg-left.svg" alt="Previous" className="w-6 h-6 hover:text-white" />
+                          </button>
+                          <button aria-label="Next" onClick={onNext} className="rounded-full bg-black/40 p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30">
+                            <img src="/assets/arrow-svg-right.svg" alt="Next" className="w-6 h-6 hover:text-white" />
+                          </button>
+                        </div>
+                        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/50 text-white text-xs px-2 py-1 rounded">
+                          {current.title} • {current.date}
                         </div>
                       </div>
-                      <div className="absolute inset-0 flex items-center justify-between px-2">
-                        <button aria-label="Previous" onClick={onPrev} className="rounded-full bg-black/40 p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30">
-                          <img src="/assets/arrow-svg-left.svg" alt="Previous" className="w-6 h-6 hover:text-white" />
-                        </button>
-                        <button aria-label="Next" onClick={onNext} className="rounded-full bg-black/40 p-2 hover:bg-black/60 dark:bg-white/20 dark:hover:bg-white/30">
-                          <img src="/assets/arrow-svg-right.svg" alt="Next" className="w-6 h-6 hover:text-white" />
-                        </button>
-                      </div>
-                      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/50 text-white text-xs px-2 py-1 rounded">
-                        {current.title} • {current.date}
-                      </div>
                     </div>
-                  </div>
                     <div className="p-6">
-                      <a href="#" className="btn btn-primary w-full justify-center">{cta}</a>
+                      <a href="/events" className="btn btn-primary w-full justify-center">{cta}</a>
                     </div>
                   </div>
                 );
@@ -248,7 +247,7 @@ export default function Home() {
                   previews={past}
                   ringClass="ring-brand-hover"
                   cta="All past events"
-                />
+                />,
               ];
             })()}
           </div>
@@ -285,8 +284,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-
       <Footer />
     </div>
   );

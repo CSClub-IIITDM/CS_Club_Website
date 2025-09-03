@@ -11,7 +11,7 @@ export default function TeamPage() {
     leadership: [
       {
         name: "Dr. Masilamani",
-        role: "Mentor",
+        role: "Faculty Advisor",
         image: "/assets/team/masilamani.jpg",
         wing: "Faculty Advisor"
       },
@@ -269,7 +269,7 @@ export default function TeamPage() {
 
           {/* Mentor Section */}
           <section className="mb-16">
-            <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-8 text-center">Mentor</h2>
+            <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-8 text-center">Faculty Advisor</h2>
             <div className="flex justify-center">
               <div
                 className="rounded-2xl p-8 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-72 h-96"
