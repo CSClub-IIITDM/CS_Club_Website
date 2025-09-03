@@ -143,7 +143,7 @@ export default function EdITHPage() {
           <div className="justify-self-end">
             <div className="rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 card-surface w-full max-w-md">
               <Image 
-                src="/assets/team.jpeg" 
+                src="/assets/wings/edith.jpg" 
                 alt="EdITH Team" 
                 width={640} 
                 height={400} 
@@ -155,7 +155,7 @@ export default function EdITHPage() {
       </section>
 
       {/* Workshops Section */}
-      <section className="py-20 min-h-[90vh] bg-section-1">
+      {/* <section className="py-20 min-h-[90vh] bg-section-1">
         <div className="mx-auto w-[min(1100px,95%)]">
           <h2 className="text-3xl sm:text-4xl font-bold text-[var(--cs-blue)] mb-10 text-center">Recent Workshops</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -172,9 +172,7 @@ export default function EdITHPage() {
                     height={250} 
                     className="w-full h-48 object-cover" 
                   />
-                  {/* <div className="absolute top-3 right-3 bg-[var(--cs-cyan)] text-white text-sm px-3 py-1 rounded-full font-semibold">
-                    Workshop
-                  </div> */}
+              
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-[var(--cs-blue)] mb-2">{workshop.title}</h3>
@@ -185,10 +183,10 @@ export default function EdITHPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Challenges Section */}
-      <section className="py-20 min-h-[90vh] bg-section-2">
+      {/* <section className="py-20 min-h-[90vh] bg-section-2">
         <div className="mx-auto w-[min(1100px,95%)]">
           <h2 className="text-3xl sm:text-4xl font-bold text-[var(--cs-blue)] mb-10 text-center">Technical Challenges</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -205,9 +203,7 @@ export default function EdITHPage() {
                     height={300} 
                     className="w-full h-56 object-cover" 
                   />
-                  {/* <div className="absolute top-3 right-3 bg-[var(--cs-yellow)] text-black text-sm px-3 py-1 rounded-full font-semibold">
-                    Challenge
-                  </div> */}
+                  
                 </div>
                 <div className="p-6">
                   <h3 className="text-2xl font-bold text-[var(--cs-blue)] mb-2">{challenge.title}</h3>
@@ -218,7 +214,7 @@ export default function EdITHPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Back to Home Button */}
       {/* <section className="py-16 bg-section-1">
