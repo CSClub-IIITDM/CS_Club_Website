@@ -10,109 +10,109 @@ export default function TeamPage() {
   const teamData = {
     leadership: [
       {
-        name: "Dr. Masilamani",
+        name: "Dr. Masilamani V",
         role: "Faculty Advisor",
         image: "/assets/team/masilamani.jpg",
         wing: "Faculty Advisor"
       },
       {
-        name: "Avinaash",
+        name: "Avinaash A",
         role: "Head Core",
         image: "/assets/team/avinaash.jpg",
         wing: "Leadership"
       },
       {
-        name: "Nivedh",
+        name: "Nivedh Biju P",
         role: "Technical Head",
         image: "/assets/team/nivedh.jpg",
         wing: "Leadership"
       },
       {
-        name: "Sharad Kumar",
+        name: "Sharad Kumar Dubey",
         role: "Manager",
-        image: "https://placehold.co/400x500/16a34a/FFFFFF?text=Sharad+Kumar",
+        image: "/assets/team/sharad.jpg",
         wing: "Management"
       }
     ],
     prit: [
       {
-        name: "Krishna",
+        name: "C.V Krishna Surya",
         role: "PRIT Core",
-        image: "https://placehold.co/400x500/0047AB/FFFFFF?text=Krishna",
+        image: "/assets/team/krishna.jpeg",
         wing: "PRIT"
       },
       {
-        name: "Shishir",
+        name: "Shishir A",
         role: "PRIT Core",
-        image: "https://placehold.co/400x500/00AEEF/FFFFFF?text=Shishir",
+        image: "/assets/team/shishir.jpg",
         wing: "PRIT"
       },
       {
-        name: "Joint Core 1",
+        name: "P Sai Shreyansh",
         role: "PRIT Joint Core",
-        image: "https://placehold.co/400x500/FFF200/000000?text=Joint+Core+1",
+        image: "/assets/team/shreyansh.png",
         wing: "PRIT"
       },
       {
-        name: "Joint Core 2",
+        name: "Thatipalli Santhoshini",
         role: "PRIT Joint Core",
-        image: "https://placehold.co/400x500/16a34a/FFFFFF?text=Joint+Core+2",
+        image: "/assets/team/santhoshini.jpg",
         wing: "PRIT"
       },
       {
-        name: "Joint Core 3",
+        name: "Anjana Chandru",
         role: "PRIT Joint Core",
-        image: "https://placehold.co/400x500/0047AB/FFFFFF?text=Joint+Core+3",
+        image: "/assets/team/anjana.jpg",
         wing: "PRIT"
       },
       {
-        name: "Joint Core 4",
+        name: "Bharath B",
         role: "PRIT Joint Core",
-        image: "https://placehold.co/400x500/00AEEF/FFFFFF?text=Joint+Core+4",
+        image: "/assets/team/bharath.jpg",
         wing: "PRIT"
       }
     ],
     ai: [
       {
-        name: "Shashank",
+        name: "Shashank Godavari",
         role: "AI Core",
-        image: "https://placehold.co/400x500/FFF200/000000?text=Shashank",
+        image: "/assets/team/shashank.jpeg",
         wing: "AI"
       },
       {
         name: "Jatin",
         role: "AI Core",
-        image: "https://placehold.co/400x500/16a34a/FFFFFF?text=Jatin",
+        image: "/assets/team/jatin.jpg",
         wing: "AI"
       },
       {
-        name: "Joint Core 1",
+        name: "Srinath S",
         role: "AI Joint Core",
-        image: "https://placehold.co/400x500/0047AB/FFFFFF?text=Joint+Core+1",
+        image: "/assets/team/srinath.jpg",
         wing: "AI"
       },
       {
-        name: "Joint Core 2",
+        name: "LAXMI NIVAS MAROJU",
         role: "AI Joint Core",
-        image: "https://placehold.co/400x500/00AEEF/FFFFFF?text=Joint+Core+2",
+        image: "/assets/team/laxmi.jpg",
         wing: "AI"
       },
       {
-        name: "Joint Core 3",
+        name: "Dharmendra R",
         role: "AI Joint Core",
-        image: "https://placehold.co/400x500/FFF200/000000?text=Joint+Core+3",
+        image: "/assets/team/dharmendra.png",
         wing: "AI"
       },
       {
-        name: "Joint Core 4",
+        name: "Sagar K Pillai",
         role: "AI Joint Core",
-        image: "https://placehold.co/400x500/16a34a/FFFFFF?text=Joint+Core+4",
+        image: "/assets/team/sagar.jpg",
         wing: "AI"
       }
     ],
     cp: [
       {
-        name: "Dhanya",
+        name: "Dhanya V",
         role: "CP Core",
         image: "/assets/team/dhanya.jpg",
         wing: "CP"
@@ -120,107 +120,107 @@ export default function TeamPage() {
       {
         name: "Indra Kumar",
         role: "CP Core",
-        image: "https://placehold.co/400x500/00AEEF/FFFFFF?text=Indra+Kumar",
+        image: "/assets/team/indra.jpeg",
         wing: "CP"
       },
       {
-        name: "Joint Core 1",
+        name: "Aayushya Paswan",
         role: "CP Joint Core",
-        image: "https://placehold.co/400x500/FFF200/000000?text=Joint+Core+1",
+        image: "/assets/team/aayushya.jpg",
         wing: "CP"
       },
       {
-        name: "Joint Core 2",
+        name: "Aditya Misra",
         role: "CP Joint Core",
-        image: "https://placehold.co/400x500/16a34a/FFFFFF?text=Joint+Core+2",
+        image: "/assets/team/aditya.jpg",
         wing: "CP"
       },
       {
-        name: "Joint Core 3",
+        name: "Shuvam Kayal",
         role: "CP Joint Core",
-        image: "https://placehold.co/400x500/0047AB/FFFFFF?text=Joint+Core+3",
+        image: "/assets/team/shuvam.jpg",
         wing: "CP"
       },
       {
-        name: "Joint Core 4",
+        name: "S Madhavan",
         role: "CP Joint Core",
-        image: "https://placehold.co/400x500/00AEEF/FFFFFF?text=Joint+Core+4",
+        image: "/assets/team/madhavan.jpg",
         wing: "CP"
       }
     ],
     edith: [
       {
-        name: "Aayush",
+        name: "Aayush Mishra",
         role: "EdITH Core",
-        image: "https://placehold.co/400x500/FFF200/000000?text=Aayush",
+        image: "/assets/team/aayush.jpg",
         wing: "EdITH"
       },
       {
-        name: "Subhashree",
+        name: "Subhasree Yenigalla",
         role: "EdITH Core",
-        image: "https://placehold.co/400x500/16a34a/FFFFFF?text=Subhashree",
+        image: "/assets/team/subhashree.jpg",
         wing: "EdITH"
       },
       {
-        name: "Joint Core 1",
+        name: "Guna Lankalapalli",
         role: "EdITH Joint Core",
-        image: "https://placehold.co/400x500/0047AB/FFFFFF?text=Joint+Core+1",
+        image: "/assets/team/guna.jpg",
         wing: "EdITH"
       },
       {
-        name: "Joint Core 2",
+        name: "D G Threksha",
         role: "EdITH Joint Core",
-        image: "https://placehold.co/400x500/00AEEF/FFFFFF?text=Joint+Core+2",
+        image: "/assets/team/threksha.jpg",
         wing: "EdITH"
       },
       {
-        name: "Joint Core 3",
+        name: "Pujit Sahu",
         role: "EdITH Joint Core",
-        image: "https://placehold.co/400x500/FFF200/000000?text=Joint+Core+3",
+        image: "/assets/team/pujit.jpg",
         wing: "EdITH"
       },
       {
-        name: "Joint Core 4",
+        name: "Arpit Pandey",
         role: "EdITH Joint Core",
-        image: "https://placehold.co/400x500/16a34a/FFFFFF?text=Joint+Core+4",
+        image: "/assets/team/arpit.jpg",
         wing: "EdITH"
       }
     ],
     networking: [
       {
-        name: "Parth",
+        name: "Parth Pandey",
         role: "Networking Core",
-        image: "https://placehold.co/400x500/0047AB/FFFFFF?text=Parth",
+        image: "/assets/team/parth.png",
         wing: "Networking"
       },
       {
-        name: "Tarun",
+        name: "Tarun Mamillapalli",
         role: "Networking Core",
-        image: "https://placehold.co/400x500/00AEEF/FFFFFF?text=Tarun",
+        image: "/assets/team/tarun.jpg",
         wing: "Networking"
       },
       {
-        name: "Joint Core 1",
+        name: "Piyush Mishra",
         role: "Networking Joint Core",
-        image: "https://placehold.co/400x500/FFF200/000000?text=Joint+Core+1",
+        image: "/assets/team/piyush.jpg",
         wing: "Networking"
       },
       {
-        name: "Joint Core 2",
+        name: "Haridharan Shankar",
         role: "Networking Joint Core",
-        image: "https://placehold.co/400x500/16a34a/FFFFFF?text=Joint+Core+2",
+        image: "/assets/team/haridharan.webp",
         wing: "Networking"
       },
       {
-        name: "Joint Core 3",
+        name: "Vihaan Gupta",
         role: "Networking Joint Core",
-        image: "https://placehold.co/400x500/0047AB/FFFFFF?text=Joint+Core+3",
+        image: "/assets/team/vihaan.jpg",
         wing: "Networking"
       },
       {
-        name: "Joint Core 4",
+        name: "Sai akshay",
         role: "Networking Joint Core",
-        image: "https://placehold.co/400x500/00AEEF/FFFFFF?text=Joint+Core+4",
+        image: "/assets/team/akshay.jpg",
         wing: "Networking"
       }
     ]
@@ -228,9 +228,9 @@ export default function TeamPage() {
 
   const getWingColor = (wing: string) => {
     switch (wing) {
-      case "PRIT": return "border-[var(--cs-blue)] bg-[var(--cs-blue)]/10";
       case "AI": return "border-[var(--cs-cyan)] bg-[var(--cs-cyan)]/10";
       case "CP": return "border-[var(--cs-yellow)] bg-[var(--cs-yellow)]/10";
+      case "PRIT": return "border-[var(--cs-blue)] bg-[var(--cs-blue)]/10";
       case "EdITH": return "border-[var(--cs-green)] bg-[var(--cs-green)]/10";
       case "Networking": return "border-purple-500 bg-purple-500/10";
       case "Leadership": return "border-orange-500 bg-orange-500/10";
@@ -340,57 +340,6 @@ export default function TeamPage() {
             </div>
           </section>
 
-          {/* PRIT Section */}
-          <section className="mb-16">
-            <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-8 text-center">PRIT Wing</h2>
-            <div className="flex justify-center gap-8 mb-8">
-              {teamData.prit.slice(0, 2).map((member, index) => (
-                <div
-                  key={member.name}
-                  className="rounded-2xl p-6 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-56 h-72"
-                  style={{ borderColor: "#0047AB" }}
-                >
-                  <div className="text-center h-full flex flex-col justify-center">
-                    <div className="w-20 h-28 mx-auto mb-4 rounded-2xl overflow-hidden border-3 border-white dark:border-gray-800 shadow-lg">
-                      <Image 
-                        src={member.image} 
-                        alt={member.name} 
-                        width={80} 
-                        height={112} 
-                        className="w-full h-full object-cover" 
-                      />
-                    </div>
-                    <h3 className="text-lg font-bold text-[var(--cs-blue)] mb-2">{member.name}</h3>
-                    <p className="text-sm text-foreground/70">{member.role}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="flex justify-center gap-6">
-              {teamData.prit.slice(2).map((member, index) => (
-                <div
-                  key={member.name}
-                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-56 h-72"
-                  style={{ borderColor: "#0047AB" }}
-                >
-                  <div className="text-center h-full flex flex-col justify-center">
-                    <div className="w-20 h-28 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
-                      <Image 
-                        src={member.image} 
-                        alt={member.name} 
-                        width={64} 
-                        height={96} 
-                        className="w-full h-full object-cover" 
-                      />
-                    </div>
-                    <h3 className="text-base font-bold text-[var(--cs-blue)] mb-1">{member.name}</h3>
-                    <p className="text-xs text-foreground/70">{member.role}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
           {/* AI Section */}
           <section className="mb-16">
             <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-8 text-center">AI Wing</h2>
@@ -474,6 +423,57 @@ export default function TeamPage() {
                   key={member.name}
                   className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-56 h-72"
                   style={{ borderColor: "#FFF200" }}
+                >
+                  <div className="text-center h-full flex flex-col justify-center">
+                    <div className="w-20 h-28 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
+                      <Image 
+                        src={member.image} 
+                        alt={member.name} 
+                        width={64} 
+                        height={96} 
+                        className="w-full h-full object-cover" 
+                      />
+                    </div>
+                    <h3 className="text-base font-bold text-[var(--cs-blue)] mb-1">{member.name}</h3>
+                    <p className="text-xs text-foreground/70">{member.role}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* PRIT Section */}
+          <section className="mb-16">
+            <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-8 text-center">PRIT Wing</h2>
+            <div className="flex justify-center gap-8 mb-8">
+              {teamData.prit.slice(0, 2).map((member, index) => (
+                <div
+                  key={member.name}
+                  className="rounded-2xl p-6 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-56 h-72"
+                  style={{ borderColor: "#0047AB" }}
+                >
+                  <div className="text-center h-full flex flex-col justify-center">
+                    <div className="w-20 h-28 mx-auto mb-4 rounded-2xl overflow-hidden border-3 border-white dark:border-gray-800 shadow-lg">
+                      <Image 
+                        src={member.image} 
+                        alt={member.name} 
+                        width={80} 
+                        height={112} 
+                        className="w-full h-full object-cover" 
+                      />
+                    </div>
+                    <h3 className="text-lg font-bold text-[var(--cs-blue)] mb-2">{member.name}</h3>
+                    <p className="text-sm text-foreground/70">{member.role}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex justify-center gap-6">
+              {teamData.prit.slice(2).map((member, index) => (
+                <div
+                  key={member.name}
+                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-56 h-72"
+                  style={{ borderColor: "#0047AB" }}
                 >
                   <div className="text-center h-full flex flex-col justify-center">
                     <div className="w-20 h-28 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
