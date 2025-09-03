@@ -24,7 +24,7 @@ export default function TeamPage() {
       {
         name: "Nivedh",
         role: "Technical Head",
-        image: "https://placehold.co/400x500/FFF200/000000?text=Nivedh",
+        image: "/assets/team/nivedh.jpg",
         wing: "Leadership"
       },
       {
@@ -114,7 +114,7 @@ export default function TeamPage() {
       {
         name: "Dhanya",
         role: "CP Core",
-        image: "https://placehold.co/400x500/0047AB/FFFFFF?text=Dhanya",
+        image: "/assets/team/dhanya.jpg",
         wing: "CP"
       },
       {
@@ -370,11 +370,11 @@ export default function TeamPage() {
               {teamData.prit.slice(2).map((member, index) => (
                 <div
                   key={member.name}
-                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-48 h-64"
+                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-56 h-72"
                   style={{ borderColor: "#0047AB" }}
                 >
                   <div className="text-center h-full flex flex-col justify-center">
-                    <div className="w-16 h-24 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
+                    <div className="w-20 h-28 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
                       <Image 
                         src={member.image} 
                         alt={member.name} 
@@ -421,11 +421,11 @@ export default function TeamPage() {
               {teamData.ai.slice(2).map((member, index) => (
                 <div
                   key={member.name}
-                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-48 h-64"
+                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-56 h-72"
                   style={{ borderColor: "#00AEEF" }}
                 >
                   <div className="text-center h-full flex flex-col justify-center">
-                    <div className="w-16 h-24 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
+                    <div className="w-20 h-28 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
                       <Image 
                         src={member.image} 
                         alt={member.name} 
@@ -472,11 +472,11 @@ export default function TeamPage() {
               {teamData.cp.slice(2).map((member, index) => (
                 <div
                   key={member.name}
-                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-48 h-64"
+                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-56 h-72"
                   style={{ borderColor: "#FFF200" }}
                 >
                   <div className="text-center h-full flex flex-col justify-center">
-                    <div className="w-16 h-24 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
+                    <div className="w-20 h-28 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
                       <Image 
                         src={member.image} 
                         alt={member.name} 
@@ -523,11 +523,11 @@ export default function TeamPage() {
               {teamData.edith.slice(2).map((member, index) => (
                 <div
                   key={member.name}
-                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-48 h-64"
+                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-56 h-72"
                   style={{ borderColor: "#16a34a" }}
                 >
                   <div className="text-center h-full flex flex-col justify-center">
-                    <div className="w-16 h-24 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
+                    <div className="w-20 h-28 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
                       <Image 
                         src={member.image} 
                         alt={member.name} 
@@ -574,11 +574,11 @@ export default function TeamPage() {
               {teamData.networking.slice(2).map((member, index) => (
                 <div
                   key={member.name}
-                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-48 h-64"
+                  className="rounded-2xl p-5 border backdrop-blur-xl bg-white/70 dark:bg-black/40 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden w-56 h-72"
                   style={{ borderColor: "#a855f7" }}
                 >
                   <div className="text-center h-full flex flex-col justify-center">
-                    <div className="w-16 h-24 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
+                    <div className="w-20 h-28 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-white dark:border-gray-800 shadow-md">
                       <Image 
                         src={member.image} 
                         alt={member.name} 
@@ -594,16 +594,6 @@ export default function TeamPage() {
               ))}
             </div>
           </section>
-
-          {/* Back to Home Button */}
-          {/* <div className="text-center">
-            <Link 
-              href="/" 
-              className="btn btn-primary px-8 py-3 text-lg hover:scale-105 transition-transform"
-            >
-              ← Back to Home
-            </Link>
-          </div> */}
         </div>
       </main>
       <Footer />
