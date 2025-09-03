@@ -179,7 +179,7 @@ export default function Home() {
 
           {/* Small carousel card component */}
           {/* Using placeholder images; replace with real event thumbnails later */}
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-1 gap-6">
             {(() => {
               type EventPreview = { title: string; date: string; img: string };
 
@@ -188,12 +188,7 @@ export default function Home() {
                 { title: "Git & OSS", date: "Feb 2025", img: "https://placehold.co/640x360/00AEEF/FFFFFF?text=Past+2" },
                 { title: "AI Workshop", date: "Mar 2025", img: "https://placehold.co/640x360/0047AB/FFFFFF?text=Past+3" },
               ];
-              const upcoming: EventPreview[] = [
-                { title: "Hack Night", date: "Sep 2025", img: "https://placehold.co/640x360/FFF200/0A0A0A?text=Upcoming+1" },
-                { title: "CF Ladder", date: "Oct 2025", img: "https://placehold.co/640x360/00AEEF/FFFFFF?text=Upcoming+2" },
-                { title: "OSS Sprint", date: "Nov 2025", img: "https://placehold.co/640x360/FFF200/0A0A0A?text=Upcoming+3" },
-              ];
-
+            
               const EventCarouselCard = ({
                 title,
                 previews,
@@ -253,14 +248,7 @@ export default function Home() {
                   previews={past}
                   ringClass="ring-brand-hover"
                   cta="All past events"
-                />,
-                <EventCarouselCard
-                  key="upcoming"
-                  title="Upcoming Events"
-                  previews={upcoming}
-                  ringClass="ring-brand-yellow-hover"
-                  cta="All upcoming events"
-                />,
+                />
               ];
             })()}
           </div>

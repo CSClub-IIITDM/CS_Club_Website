@@ -77,10 +77,9 @@ export default function EventsPage() {
       {
         title: "Introduction to CP First Years",
         description: "An introductory session for first-year students to explore the basics of Competitive Programming, understand problem-solving strategies, and get started with platforms like Codeforces and LeetCode.",
-        image: "/assets/events/intro-cp.jpg",
+        image: "/assets/events/ICPFY_best_1.jpeg",
         stats: [
           "Over 100 students attended the session",
-          "Over 120 contestants"
         ]
       },
       {
@@ -94,7 +93,7 @@ export default function EventsPage() {
       {
         title: "Intro to AI Session",
         description: "An introductory session to understand the fundamentals of Artificial Intelligence, its real-world applications, and how to begin their journey in AI.",
-        image: "/assets/events/ai-session.jpg"
+        image: "/assets/events/ITAS_best_1.jpg"
       }
     ],
     vashisth: [
@@ -126,7 +125,7 @@ export default function EventsPage() {
       {
         title: "Mock ICPC Contest",
         description: "A practice ICPC-style coding contest open to all students, designed to simulate the real ICPC experience and sharpen problem-solving skills in a competitive environment.",
-        image: "/assets/events/icpc-mock.jpg"
+        image: "/assets/events/MICPC_best_1.jpg"
       }
     ]
   };
@@ -156,7 +155,7 @@ export default function EventsPage() {
                   <div className="mx-auto w-[min(1100px,95%)]">          
                     {/* Small carousel card component */}
                     {/* Using placeholder images; replace with real event thumbnails later */}
-                    <div className="grid md:grid-cols-2 gap-6">
+                    <div className="grid md:grid-cols-1 gap-6">
                       {(() => {
                         type EventPreview = { title: string; date: string; img: string };
           
@@ -165,11 +164,11 @@ export default function EventsPage() {
                           { title: "Git & OSS", date: "Feb 2025", img: "https://placehold.co/640x360/00AEEF/FFFFFF?text=Past+2" },
                           { title: "AI Workshop", date: "Mar 2025", img: "https://placehold.co/640x360/0047AB/FFFFFF?text=Past+3" },
                         ];
-                        const upcoming: EventPreview[] = [
-                          { title: "Hack Night", date: "Sep 2025", img: "https://placehold.co/640x360/FFF200/0A0A0A?text=Upcoming+1" },
-                          { title: "CF Ladder", date: "Oct 2025", img: "https://placehold.co/640x360/00AEEF/FFFFFF?text=Upcoming+2" },
-                          { title: "OSS Sprint", date: "Nov 2025", img: "https://placehold.co/640x360/FFF200/0A0A0A?text=Upcoming+3" },
-                        ];
+                        // const upcoming: EventPreview[] = [
+                        //   { title: "Hack Night", date: "Sep 2025", img: "https://placehold.co/640x360/FFF200/0A0A0A?text=Upcoming+1" },
+                        //   { title: "CF Ladder", date: "Oct 2025", img: "https://placehold.co/640x360/00AEEF/FFFFFF?text=Upcoming+2" },
+                        //   { title: "OSS Sprint", date: "Nov 2025", img: "https://placehold.co/640x360/FFF200/0A0A0A?text=Upcoming+3" },
+                        // ];
           
                         const EventCarouselCard = ({
                           title,
@@ -231,13 +230,13 @@ export default function EventsPage() {
                             ringClass="ring-brand-hover"
                             cta="All past events"
                           />,
-                          <EventCarouselCard
-                            key="upcoming"
-                            title="Upcoming Events"
-                            previews={upcoming}
-                            ringClass="ring-brand-yellow-hover"
-                            cta="All upcoming events"
-                          />,
+                          // <EventCarouselCard
+                          //   key="upcoming"
+                          //   title="Upcoming Events"
+                          //   previews={upcoming}
+                          //   ringClass="ring-brand-yellow-hover"
+                          //   cta="All upcoming events"
+                          // />,
                         ];
                       })()}
                     </div>

@@ -12,13 +12,13 @@ export default function TeamPage() {
       {
         name: "Dr. Masilamani",
         role: "Mentor",
-        image: "https://placehold.co/400x500/0047AB/FFFFFF?text=Dr.+Masilamani",
-        wing: "Mentor"
+        image: "/assets/team/masilamani.jpg",
+        wing: "Faculty Advisor"
       },
       {
         name: "Avinaash",
         role: "Head Core",
-        image: "https://placehold.co/400x500/00AEEF/FFFFFF?text=Avinaash",
+        image: "/assets/team/avinaash.jpg",
         wing: "Leadership"
       },
       {
