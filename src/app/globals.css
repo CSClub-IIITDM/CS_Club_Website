@@ -192,6 +192,11 @@ body::-webkit-scrollbar {
 .nav-link:hover::after {
   width: 100%;
 }
+/* Hide navbar when modal is open */
+.modal-open header {
+  display: none;
+}
+
 .dark .bg-section-1 {
   background-color: #000000;
 }
