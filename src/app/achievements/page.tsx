@@ -101,11 +101,58 @@ export default function AchievementsPage() {
             <h2 className="text-3xl font-bold text-[var(--cs-cyan)] mb-6 text-center">Events Conducted</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mx-auto w-[min(100vw,95%)] justify-items-center items-center">
               {[
-                { title: "CP Contest for Second Years", date: "22-Aug-2024", participants: "50+", desc: "A beginner-friendly programming contest focused on improving problem-solving skills among second-year students." },
-                { title: "Intro to AI Session", date: "18-Oct-2024", participants: "40+", desc: "An introductory session on the fundamentals and applications of artificial intelligence." },
-                { title: "Mock ICPC Contest", date: "28-Oct-2024", participants: "150+", desc: "Simulated ICPC-style contest organized to train students under real-time constraints." },
-                { title: "Session for First Years on Competitive Programming", date: "3-Feb-2025", participants: "100+", desc: "An orientation session introducing first-year students to the world of CP." },
-                { title: "First Year Exclusive CP Contest", date: "4-Feb-2025", participants: "120+", desc: "A contest tailored for first-years to apply what they learned and experience competitive programming firsthand." },
+                { 
+                  title: "Data Science Workshop", 
+                  date: "13-Aug-2025", 
+                  by: "EdITH Wing", 
+                  desc: "The CS Club hosted a Data Science Workshop exclusively for second-year students. The session was from 08:00 PM to 09:30 PM in H01. A total of 40 students attended the session. The workshop's highlights included an introduction to data science, a roadmap for beginners, and practical tutorials on using the Jupyter notebook. The session also covered Python essentials for data analysis, with a focus on the popular libraries, NumPy and Pandas.",
+                  overview: "The workshop served as a comprehensive introduction to data science, covering fundamental concepts and practical applications. It was structured to help students understand the data science workflow and its real-world implications.",
+                  highlights: [
+                    "Interactive Jupyter Notebook tutorials with live coding demonstrations",
+                    "Step-by-step guide through the data analysis pipeline",
+                    "Hands-on exercises with NumPy and Pandas libraries",
+                    "Career roadmap and learning resources for aspiring data scientists"
+                  ]
+                },
+                { 
+                  title: "Exploratory Data Analysis", 
+                  date: "20-Aug-2025", 
+                  by: "AI wing", 
+                  desc: "The AI Wing of the CS Club organized a 24-Hour Exploratory Data Analysis (EDA) Contest. The event was open to students from all years. The contest focused on exploring the NFHS-5 dataset through data cleaning, analysis, and visualization. Submissions were evaluated on creativity, clarity of insights, visualization quality, and code implementation.",
+                  overview: "The EDA contest provided a platform for students to showcase their analytical skills by working with real-world demographic and health survey data. Participants were tasked with uncovering patterns and presenting actionable insights.",
+                  highlights: [
+                    "Real-world NFHS-5 dataset for practical learning",
+                    "24-hour time frame to encourage in-depth analysis",
+                    "Evaluation based on creativity, visualization quality, and code implementation",
+                    "Open to all years to foster cross-batch collaboration"
+                  ]
+                },
+                { 
+                  title: "Back to College CP Contest", 
+                  date: "11-Aug-2025", 
+                  by: "CP wing", 
+                  desc: "The contest was an exclusive event for second-year students.The contest was held on the HackerRank platform and spanned a duration of 1.5 hours. It featured a set of 6 challenging problems with varying difficulty levels.",
+                  overview: "The contest was structured to provide a balanced mix of problems, from basic to advanced, allowing participants to gauge their programming abilities and learn new concepts.",
+                  highlights: [
+                    "6 carefully curated problems with varying difficulty levels",
+                    "1.5-hour time-constrained competition on HackerRank",
+                    "Exclusive to second-year students to encourage participation",
+                    "Real-time leaderboard for healthy competition"
+                  ]
+                },
+                { 
+                  title: "CP Solution Session", 
+                  date: "21-Aug-2025", 
+                  by: "CP wing", 
+                  desc: "The CP Contest Solutions + Surprise Challenges was a follow-up session to the exclusive second-year 'Back to College' CP Contest. It featured detailed problem solution discussions along with surprise live challenges.",
+                  overview: "This session provided valuable learning opportunities by walking through optimal solutions and alternative approaches to the contest problems, helping students improve their problem-solving techniques.",
+                  highlights: [
+                    "Detailed walkthrough of contest problem solutions",
+                    "Live coding demonstrations of optimal approaches",
+                    "Surprise challenges to reinforce learning",
+                    "Q&A session with experienced competitive programmers"
+                  ]
+                },
               ].map((e, idx) => (
                 <div
                   key={e.title}
@@ -120,7 +167,8 @@ export default function AchievementsPage() {
                   <div className="h-40 bg-section-2 flex items-center justify-center text-foreground/50">image placeholder</div>
                   <div className="p-6">
                     <h3 className="text-xl font-bold text-[var(--cs-cyan)]">{e.title}</h3>
-                    <p className="text-sm text-foreground/70 mt-1">{e.date} • Participants: {e.participants}</p>
+                    <p className="text-sm text-foreground/70 mt-1">{e.date}</p>
+                    <p className="text-m text-foreground/70 mt-1">by {e.by}</p>
                     <p className="text-foreground/80 mt-3 leading-6">{e.desc}</p>
                   </div>
                 </div>
@@ -130,11 +178,58 @@ export default function AchievementsPage() {
             {/* Centered overlay for expanded card with blurred background */}
             {expandedIndex !== null && (() => {
               const e = [
-                { title: "CP Contest for Second Years", date: "22-Aug-2024", participants: "50+", desc: "A beginner-friendly programming contest focused on improving problem-solving skills among second-year students." },
-                { title: "Intro to AI Session", date: "18-Oct-2024", participants: "40+", desc: "An introductory session on the fundamentals and applications of artificial intelligence." },
-                { title: "Mock ICPC Contest", date: "28-Oct-2024", participants: "150+", desc: "Simulated ICPC-style contest organized to train students under real-time constraints." },
-                { title: "Session for First Years on Competitive Programming", date: "3-Feb-2025", participants: "100+", desc: "An orientation session introducing first-year students to the world of CP." },
-                { title: "First Year Exclusive CP Contest", date: "4-Feb-2025", participants: "120+", desc: "A contest tailored for first-years to apply what they learned and experience competitive programming firsthand." },
+                { 
+                  title: "Data Science Workshop", 
+                  date: "13-Aug-2025", 
+                  by: "EdITH Wing", 
+                  desc: "The CS Club hosted a Data Science Workshop exclusively for second-year students. The session was from 08:00 PM to 09:30 PM in H01. A total of 40 students attended the session. The workshop's highlights included an introduction to data science, a roadmap for beginners, and practical tutorials on using the Jupyter notebook. The session also covered Python essentials for data analysis, with a focus on the popular libraries, NumPy and Pandas.",
+                  overview: "The workshop served as a comprehensive introduction to data science, covering fundamental concepts and practical applications. It was structured to help students understand the data science workflow and its real-world implications.",
+                  highlights: [
+                    "Interactive Jupyter Notebook tutorials with live coding demonstrations",
+                    "Step-by-step guide through the data analysis pipeline",
+                    "Hands-on exercises with NumPy and Pandas libraries",
+                    "Career roadmap and learning resources for aspiring data scientists"
+                  ]
+                },
+                { 
+                  title: "Exploratory Data Analysis", 
+                  date: "20-Aug-2025", 
+                  by: "AI wing", 
+                  desc: "The AI Wing of the CS Club organized a 24-Hour Exploratory Data Analysis (EDA) Contest. The event was open to students from all years. The contest focused on exploring the NFHS-5 dataset through data cleaning, analysis, and visualization. Submissions were evaluated on creativity, clarity of insights, visualization quality, and code implementation.",
+                  overview: "The EDA contest provided a platform for students to showcase their analytical skills by working with real-world demographic and health survey data. Participants were tasked with uncovering patterns and presenting actionable insights.",
+                  highlights: [
+                    "Real-world NFHS-5 dataset for practical learning",
+                    "24-hour time frame to encourage in-depth analysis",
+                    "Evaluation based on creativity, visualization quality, and code implementation",
+                    "Open to all years to foster cross-batch collaboration"
+                  ]
+                },
+                { 
+                  title: "Back to College CP Contest", 
+                  date: "11-Aug-2025", 
+                  by: "CP wing", 
+                  desc: "The contest was an exclusive event for second-year students.The contest was held on the HackerRank platform and spanned a duration of 1.5 hours. It featured a set of 6 challenging problems with varying difficulty levels.",
+                  overview: "The contest was structured to provide a balanced mix of problems, from basic to advanced, allowing participants to gauge their programming abilities and learn new concepts.",
+                  highlights: [
+                    "6 carefully curated problems with varying difficulty levels",
+                    "1.5-hour time-constrained competition on HackerRank",
+                    "Exclusive to second-year students to encourage participation",
+                    "Real-time leaderboard for healthy competition"
+                  ]
+                },
+                { 
+                  title: "CP Solution Session", 
+                  date: "21-Aug-2025", 
+                  by: "CP wing", 
+                  desc: "The CP Contest Solutions + Surprise Challenges was a follow-up session to the exclusive second-year 'Back to College' CP Contest. It featured detailed problem solution discussions along with surprise live challenges.",
+                  overview: "This session provided valuable learning opportunities by walking through optimal solutions and alternative approaches to the contest problems, helping students improve their problem-solving techniques.",
+                  highlights: [
+                    "Detailed walkthrough of contest problem solutions",
+                    "Live coding demonstrations of optimal approaches",
+                    "Surprise challenges to reinforce learning",
+                    "Q&A session with experienced competitive programmers"
+                  ]
+                },
               ][expandedIndex];
               return (
                 <div
@@ -157,27 +252,21 @@ export default function AchievementsPage() {
                     <div className="h-64 sm:h-80 bg-section-2 flex items-center justify-center text-foreground/50">larger image</div>
                     <div className={`p-6 sm:p-8 transition-opacity duration-300 ease-out ${overlayShown ? 'opacity-100' : 'opacity-0'}`}>
                       <h3 className="text-2xl font-bold text-[var(--cs-cyan)]">{e.title}</h3>
-                      <p className="text-sm text-foreground/70 mt-1">{e.date} • Participants: {e.participants}</p>
+                      <p className="text-sm text-foreground/70 mt-1">{e.date}</p>
+                      <p className="text-m text-foreground/70 mt-1">by {e.by}</p>
                       <p className="text-foreground/80 mt-3 leading-6">{e.desc}</p>
 
                       <div className="mt-6">
                         <h4 className="text-lg font-semibold text-white mb-2">Overview</h4>
                         <p className="text-foreground/80">
-                          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
-                          interdum, leo id cursus luctus, neque quam tincidunt tortor, sed
-                          fermentum justo augue in mauris.
+                          {e.overview}
                         </p>
                         <h4 className="text-lg font-semibold text-white mt-6 mb-2">Highlights</h4>
-                        <p className="text-foreground/80">
-                          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
-                          volutpat, arcu in faucibus facilisis, elit purus rutrum nunc, non
-                          dapibus justo risus sed massa.
-                        </p>
-                        <h4 className="text-lg font-semibold text-white mt-6 mb-2">What Participants Learned</h4>
-                        <p className="text-foreground/80">
-                          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-                          eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                        </p>
+                        <ul className="list-disc list-inside space-y-2">
+                          {e.highlights?.map((highlight: string, i: number) => (
+                            <li key={i} className="text-foreground/80">{highlight}</li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
                   </div>
