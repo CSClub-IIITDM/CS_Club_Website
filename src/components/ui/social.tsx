@@ -51,7 +51,7 @@ const SOCIAL_CONFIG: Record<SocialPlatform, SocialConfig> = {
     ),
   },
   youtube: {
-    url: 'https://www.youtube.com',
+    url: 'https://www.youtube.com/@csclubiiitdm8734',
     displayName: 'YouTube',
     color: 'hover:text-[#ff0000]',
     icon: (
